@@ -1,0 +1,6 @@
+{
+  "name": "Kurd3D - 3D Printing & Custom Prototyping Studio",
+  "description": "پلاتفۆرمی پرۆفێشۆناڵی پرینتی سێ ڕەهەندی (3D Printing)، دیزاینی CAD، و ئەژمێرکاری تێچووی پرینت و ناردنی فايل لە عێراق و کوردستان.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
