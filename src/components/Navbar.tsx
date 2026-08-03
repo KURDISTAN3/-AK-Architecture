@@ -12,7 +12,8 @@ import {
   Upload,
   Zap,
   LogOut,
-  UserCheck
+  UserCheck,
+  ShieldCheck
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useAuth } from '../context/AuthContext';
@@ -23,6 +24,7 @@ interface NavbarProps {
   onOpenAI: () => void;
   onOpenQuote: () => void;
   onNavigate: (sectionId: string) => void;
+  onOpenPortal: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -31,6 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAI,
   onOpenQuote,
   onNavigate,
+  onOpenPortal,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, signInWithGoogle, logout } = useAuth();
@@ -52,18 +55,18 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#C5A059]/20 bg-[#050505]/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
         {/* Brand Logo */}
         <div 
           onClick={() => handleLinkClick('hero')} 
-          className="flex items-center gap-3 cursor-pointer group"
+          className="flex items-center gap-3.5 cursor-pointer group"
         >
-          <div className="p-1 rounded-xl bg-neutral-900 border border-[#C5A059]/40 flex items-center justify-center shadow-lg shadow-[#C5A059]/20 group-hover:border-[#C5A059] transition-all">
+          <div className="p-1.5 sm:p-2 rounded-2xl bg-neutral-900 border-2 border-[#C5A059]/50 flex items-center justify-center shadow-xl shadow-[#C5A059]/20 group-hover:border-[#C5A059] group-hover:scale-105 transition-all">
             <BrandLogo size="md" variant="white" showText={false} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-extrabold text-xl tracking-tight text-white group-hover:text-[#C5A059] transition-colors">
+              <span className="font-black text-xl sm:text-2xl tracking-tight text-white group-hover:text-[#C5A059] transition-colors">
                 3D Printer Kurdistan
               </span>
               <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-[#C5A059]/20 text-[#D4AF37] border border-[#C5A059]/40">
@@ -135,6 +138,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           )}
 
+          {/* Admin / Developer Portal Button */}
+          <button
+            onClick={onOpenPortal}
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl bg-neutral-900 text-[#D4AF37] border border-[#C5A059]/40 hover:border-[#C5A059] transition-all shadow-sm"
+            title="پۆڕتاڵی دیڤلۆپەر / Admin Portal"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" />
+            <span>{lang === 'ku' ? 'پۆڕتاڵ' : 'Portal'}</span>
+          </button>
+
           {/* Upload STL / Instant Quote Button */}
           <button
             onClick={() => handleLinkClick('contact')}
@@ -187,6 +200,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           ))}
           <div className="pt-2 border-t border-neutral-800 flex flex-col gap-2">
+            <button
+              onClick={() => {
+                onOpenPortal();
+                setMobileMenuOpen(false);
+              }}
+              className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl bg-neutral-900 text-[#D4AF37] border border-[#C5A059]/40"
+            >
+              <ShieldCheck className="w-4 h-4 text-[#C5A059]" />
+              <span>{lang === 'ku' ? 'پۆڕتاڵی بەڕێوەبردن (Admin Portal)' : 'Admin Portal'}</span>
+            </button>
             {!user && (
               <button
                 onClick={() => {

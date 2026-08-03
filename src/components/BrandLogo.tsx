@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface BrandLogoProps {
   className?: string;
@@ -15,13 +15,33 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   showText = true,
   subtitle = 'ARCHITECTURE KURDISTAN',
 }) => {
+  const [customLogoUrl, setCustomLogoUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Load custom logo if present
+    const storedLogo = localStorage.getItem('kurd3d_custom_logo');
+    if (storedLogo) {
+      setCustomLogoUrl(storedLogo);
+    }
+
+    const handleLogoUpdate = () => {
+      const updated = localStorage.getItem('kurd3d_custom_logo');
+      setCustomLogoUrl(updated);
+    };
+
+    window.addEventListener('kurd3d_logo_updated', handleLogoUpdate);
+    return () => {
+      window.removeEventListener('kurd3d_logo_updated', handleLogoUpdate);
+    };
+  }, []);
+
   // Dimensions based on size
   const dimensions = {
-    sm: 'w-8 h-8',
-    md: 'w-11 h-11',
-    lg: 'w-16 h-16',
-    xl: 'w-24 h-24',
-    hero: 'w-40 h-40 sm:w-56 sm:h-56',
+    sm: 'w-10 h-10',
+    md: 'w-14 h-14 sm:w-16 sm:h-16',
+    lg: 'w-20 h-20 sm:w-24 sm:h-24',
+    xl: 'w-28 h-28 sm:w-32 sm:h-32',
+    hero: 'w-44 h-44 sm:w-60 sm:h-60',
   }[size];
 
   const colorClasses = {
@@ -30,6 +50,35 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     dark: 'text-neutral-950',
     monochrome: 'text-neutral-200',
   }[variant];
+
+  if (customLogoUrl) {
+    const isPdf = customLogoUrl.startsWith('data:application/pdf') || customLogoUrl.endsWith('.pdf');
+
+    return (
+      <div className={`inline-flex flex-col items-center justify-center ${className}`}>
+        {isPdf ? (
+          <object
+            data={customLogoUrl}
+            type="application/pdf"
+            className={`${dimensions} rounded-md overflow-hidden pointer-events-none`}
+          >
+            <embed src={customLogoUrl} type="application/pdf" className={`${dimensions} rounded-md`} />
+          </object>
+        ) : (
+          <img
+            src={customLogoUrl}
+            alt="Kurd3D Custom Logo"
+            className={`${dimensions} object-contain rounded-md transition-all duration-300`}
+          />
+        )}
+        {showText && (
+          <span className="text-[10px] font-bold text-white tracking-widest mt-1 text-center">
+            {subtitle}
+          </span>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className={`inline-flex flex-col items-center justify-center ${className}`}>
@@ -55,7 +104,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         {/* Monogram AK Main Vector Paths */}
         <g fill="currentColor">
           {/* --- A: THIN LEFT LEG WITH BASE SERIF --- */}
-          {/* Bottom Serif curve for left leg */}
           <path d="M 68 395 C 80 395 90 392 98 376 L 148 272 L 232 272 L 232 278 L 153 278 L 105 382 C 98 397 88 400 70 400 Z" />
           
           {/* --- A: HORIZONTAL CROSSBAR --- */}
@@ -65,9 +113,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           <path d="M 205 110 L 230 110 L 318 382 C 324 397 334 400 352 400 L 352 404 L 268 404 L 268 400 C 284 400 292 396 286 380 L 265 315 L 205 110 Z" />
 
           {/* --- K: TOP THIN ARM WITH TOP-RIGHT SERIF --- */}
-          {/* Main thin diagonal going up-right */}
           <path d="M 328 122 C 342 118 360 116 388 116 L 388 120 C 370 120 360 122 350 132 L 298 210 L 292 205 L 342 128 C 348 122 355 120 370 120 L 328 122 Z" />
-          {/* Sharp top-right serif curve */}
           <path d="M 360 116 C 372 116 382 114 395 108 L 398 112 C 385 116 375 116 360 116 Z" />
 
           {/* --- K: LOWER THICK SOLID DIAGONAL LEG WITH FOOT SERIF --- */}

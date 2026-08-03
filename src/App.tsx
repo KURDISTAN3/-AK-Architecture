@@ -9,13 +9,15 @@ import { PortfolioSection } from './components/PortfolioSection';
 import { PricingSection } from './components/PricingSection';
 import { BookingSection } from './components/BookingSection';
 import { AIAssistantModal } from './components/AIAssistantModal';
+import { AdminPortalModal } from './components/AdminPortalModal';
 import { Footer } from './components/Footer';
 import { useAuth } from './context/AuthContext';
-import { CheckCircle2, MessageSquare, X } from 'lucide-react';
+import { CheckCircle2, MessageSquare, ShieldCheck, X } from 'lucide-react';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('ku');
   const [aiModalOpen, setAiModalOpen] = useState(false);
+  const [portalOpen, setPortalOpen] = useState(false);
   const { user, whatsappAlertUrl, clearWhatsAppAlert } = useAuth();
 
   // Update HTML document direction and language attribute based on selected language
@@ -46,6 +48,7 @@ export default function App() {
         onOpenAI={() => setAiModalOpen(true)}
         onOpenQuote={() => handleNavigate('quote-calculator')}
         onNavigate={handleNavigate}
+        onOpenPortal={() => setPortalOpen(true)}
       />
 
       {/* Main Sections */}
@@ -95,6 +98,13 @@ export default function App() {
         lang={lang}
         isOpen={aiModalOpen}
         onClose={() => setAiModalOpen(false)}
+      />
+
+      {/* Developer & Admin Portal Modal */}
+      <AdminPortalModal
+        lang={lang}
+        isOpen={portalOpen}
+        onClose={() => setPortalOpen(false)}
       />
     </div>
   );
