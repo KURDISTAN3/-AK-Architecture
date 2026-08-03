@@ -34,57 +34,57 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   return (
     <div className={`inline-flex flex-col items-center justify-center ${className}`}>
       <svg
-        viewBox="0 0 600 600"
+        viewBox="0 0 500 500"
         className={`${dimensions} ${colorClasses} fill-current transition-colors duration-300`}
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Outer Frame with Bottom Cutout */}
-        <g stroke="currentColor" strokeWidth="12" strokeLinecap="square" fill="none">
-          {/* Top Line */}
-          <line x1="30" y1="30" x2="570" y2="30" />
-          {/* Left Line */}
-          <line x1="30" y1="30" x2="30" y2="570" />
-          {/* Right Line */}
-          <line x1="570" y1="30" x2="570" y2="570" />
+        {/* Outer Square Border with Bottom Cutout */}
+        <g stroke="currentColor" strokeWidth="9" strokeLinecap="square" fill="none">
+          {/* Top Edge */}
+          <line x1="18" y1="18" x2="482" y2="18" />
+          {/* Left Edge */}
+          <line x1="18" y1="18" x2="18" y2="482" />
+          {/* Right Edge */}
+          <line x1="482" y1="18" x2="482" y2="482" />
           {/* Bottom Left Stub */}
-          <line x1="30" y1="570" x2="55" y2="570" />
+          <line x1="18" y1="482" x2="48" y2="482" />
           {/* Bottom Right Stub */}
-          <line x1="545" y1="570" x2="570" y2="570" />
+          <line x1="452" y1="482" x2="482" y2="482" />
         </g>
 
-        {/* Monogram AK Solid Shapes */}
+        {/* Monogram AK Main Vector Paths */}
         <g fill="currentColor">
-          {/* --- LETTER A LEFT LEG & CROSSBAR --- */}
-          {/* Left Foot Serif & Upward Line of A */}
-          <path d="M 140 450 C 158 450 166 442 172 422 L 208 322 L 275 322 L 275 330 L 216 330 L 180 430 C 176 440 172 444 160 444 L 140 444 Z" />
-          {/* Crossbar connecting to A stem */}
-          <path d="M 180 322 L 275 322 L 275 330 L 180 330 Z" />
-
-          {/* --- LETTER A MAIN THICK DIAGONAL STEM --- */}
-          {/* Top Apex down to Bottom Right Foot */}
-          <path d="M 235 110 L 265 110 L 345 430 C 352 442 358 444 372 444 L 372 450 L 290 450 L 290 444 C 305 444 312 440 306 422 L 280 320 L 235 110 Z" />
+          {/* --- A: THIN LEFT LEG WITH BASE SERIF --- */}
+          {/* Bottom Serif curve for left leg */}
+          <path d="M 68 395 C 80 395 90 392 98 376 L 148 272 L 232 272 L 232 278 L 153 278 L 105 382 C 98 397 88 400 70 400 Z" />
           
-          {/* --- LETTER K UPPER ARM (THIN WITH SERIF TOP) --- */}
-          {/* Thin diagonal extending up-right */}
-          <path d="M 338 120 L 440 120 L 440 126 C 426 126 420 130 412 142 L 320 280 L 310 270 L 398 138 C 404 128 408 126 422 126 L 338 126 Z" />
-          {/* Top Right Serif of K */}
-          <path d="M 412 120 C 420 120 428 116 442 110 L 445 116 C 435 120 425 120 412 120 Z" />
+          {/* --- A: HORIZONTAL CROSSBAR --- */}
+          <path d="M 115 272 L 235 272 L 235 278 L 115 278 Z" />
 
-          {/* --- LETTER K LOWER LEG (THICK DIAGONAL WITH FOOT) --- */}
-          <path d="M 330 260 L 412 422 C 418 438 426 444 445 444 L 445 450 L 360 450 L 360 444 C 375 444 380 440 374 425 L 305 285 Z" />
+          {/* --- A: MAIN THICK SOLID DIAGONAL SLAB (Top Apex down to Bottom-Right) --- */}
+          <path d="M 205 110 L 230 110 L 318 382 C 324 397 334 400 352 400 L 352 404 L 268 404 L 268 400 C 284 400 292 396 286 380 L 265 315 L 205 110 Z" />
+
+          {/* --- K: TOP THIN ARM WITH TOP-RIGHT SERIF --- */}
+          {/* Main thin diagonal going up-right */}
+          <path d="M 328 122 C 342 118 360 116 388 116 L 388 120 C 370 120 360 122 350 132 L 298 210 L 292 205 L 342 128 C 348 122 355 120 370 120 L 328 122 Z" />
+          {/* Sharp top-right serif curve */}
+          <path d="M 360 116 C 372 116 382 114 395 108 L 398 112 C 385 116 375 116 360 116 Z" />
+
+          {/* --- K: LOWER THICK SOLID DIAGONAL LEG WITH FOOT SERIF --- */}
+          <path d="M 298 200 L 382 380 C 388 395 398 400 416 400 L 416 404 L 332 404 L 332 400 C 348 400 356 396 350 380 L 278 226 Z" />
         </g>
 
-        {/* Bottom Subtitle Text */}
+        {/* Bottom Text: ARCHITECTURE KURDISTAN */}
         {showText && (
           <text
-            x="300"
-            y="578"
+            x="250"
+            y="488"
             textAnchor="middle"
             fill="currentColor"
-            fontSize="21"
-            fontWeight="900"
-            letterSpacing="5"
-            fontFamily="'Plus Jakarta Sans', 'Vazirmatn', sans-serif"
+            fontSize="20"
+            fontWeight="700"
+            letterSpacing="2.8"
+            fontFamily="'Plus Jakarta Sans', 'Playfair Display', sans-serif"
           >
             {subtitle}
           </text>
