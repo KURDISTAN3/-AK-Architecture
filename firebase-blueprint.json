@@ -1,0 +1,17 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "User profile record created upon Google Sign In",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    }
+  }
+}

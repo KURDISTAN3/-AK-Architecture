@@ -34,12 +34,12 @@ export interface PortfolioProject {
 }
 
 export interface Print3DQuoteSelection {
-  technology?: 'fdm' | 'sla' | 'sls';
-  material: 'PLA' | 'PETG' | 'ABS' | 'SLA_Resin' | 'CarbonFiber';
+  technology?: 'fdm';
+  material: 'PLA';
   estimatedGramWeight: number;
   infillPercentage: number;
   layerHeightMm: number;
-  finishOption: 'standard' | 'sanded' | 'painted' | 'electroplated';
+  finishOption: 'standard' | 'sanded' | 'painted';
   quantity: number;
   urgentService?: boolean;
 }

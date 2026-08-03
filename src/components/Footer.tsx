@@ -2,6 +2,7 @@ import React from 'react';
 import { Language } from '../types';
 import { TESTIMONIALS } from '../data/mockData';
 import { Printer, Star, ArrowUp, ShieldCheck, Box } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
   lang: Language;
@@ -57,13 +58,18 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
         
         {/* Col 1: Brand */}
         <div className="col-span-2 md:col-span-1 space-y-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#C5A059] flex items-center justify-center text-neutral-950 font-bold shadow-md shadow-[#C5A059]/20">
-              <Printer className="w-5 h-5" />
+          <div className="flex items-center gap-3">
+            <div className="p-1 rounded-xl bg-neutral-900 border border-[#C5A059]/40 flex items-center justify-center shadow-lg shadow-[#C5A059]/20">
+              <BrandLogo size="md" variant="gold" showText={false} />
             </div>
-            <span className="font-extrabold text-lg text-white">
-              Kurd<span className="text-[#D4AF37]">3D</span> Studio
-            </span>
+            <div>
+              <span className="font-extrabold text-lg text-white block">
+                3D Printer <span className="text-[#D4AF37]">Kurdistan</span>
+              </span>
+              <span className="text-[10px] text-[#D4AF37] font-semibold tracking-wider uppercase block">
+                ARCHITECTURE KURDISTAN
+              </span>
+            </div>
           </div>
           <p className="text-neutral-400 leading-relaxed">
             {lang === 'ku'
@@ -141,7 +147,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
       {/* Bottom Legal */}
       <div className="border-t border-neutral-800 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-400">
-          <p>© 2026 {lang === 'ku' ? 'ستۆدیۆی Kurd3D - سەرجەم مافەکان پارێزراون' : 'Kurd3D Studio. All Rights Reserved.'}</p>
+          <p>© 2026 {lang === 'ku' ? '3D Printer Kurdistan - سەرجەم مافەکان پارێزراون' : '3D Printer Kurdistan. All Rights Reserved.'}</p>
           
           <button
             onClick={scrollToTop}

@@ -14,6 +14,7 @@ import {
   X,
   Upload
 } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface ServicesSectionProps {
   lang: Language;
@@ -46,8 +47,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#D4AF37] text-xs font-bold">
-            <span>{lang === 'ku' ? 'خزمەتگوزارییەکانی پرینتی 3D' : '3D Printing Capabilities'}</span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#D4AF37] text-xs font-bold">
+            <BrandLogo size="sm" variant="gold" showText={false} />
+            <span>{lang === 'ku' ? 'خزمەتگوزارییەکانی 3D Printer Kurdistan' : '3D Printer Kurdistan Services'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {lang === 'ku' ? 'خزمەتگوزاری پڕۆفێشۆناڵی پرینتی سێ ڕەهەندی و CAD' : 'Industrial 3D Printing & Custom CAD Engineering'}

@@ -12,8 +12,13 @@ import {
   Layers, 
   Calculator,
   Play,
-  Activity
+  Activity,
+  PhoneCall
 } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
+import archCadMonitorImg from '../assets/images/arch_cad_monitor_1785658482903.jpg';
+import archModelHandImg from '../assets/images/arch_model_hand_1785658469626.jpg';
+import archAcrylicSectionImg from '../assets/images/arch_acrylic_section_1785658495818.jpg';
 
 interface HeroProps {
   lang: Language;
@@ -42,17 +47,27 @@ export const Hero: React.FC<HeroProps> = ({
           {/* Main Hero Copy */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-start">
             
-            {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900 border border-[#C5A059]/30 text-xs font-semibold text-neutral-300 shadow-inner">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C5A059]"></span>
-              </span>
-              <span>
-                {lang === 'ku' 
-                  ? 'ستۆدیۆی پڕۆفێشۆناڵی پرینتی سێ ڕەهەندی (3D Printing) و CAD لە کوردستان'
-                  : 'Premier 3D Printing & Industrial Prototyping Studio in Kurdistan'}
-              </span>
+            {/* Logo Badge & Status Pill */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <div className="p-2 rounded-2xl bg-neutral-900 border border-[#C5A059]/40 shadow-xl shadow-[#C5A059]/10 flex items-center gap-2">
+                <BrandLogo size="md" variant="gold" showText={false} />
+                <div className="text-start dir-ltr">
+                  <p className="text-xs font-black text-white tracking-wider">3D PRINTER KURDISTAN</p>
+                  <p className="text-[9px] text-[#D4AF37] font-semibold tracking-widest">ARCHITECTURE KURDISTAN</p>
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-neutral-900 border border-[#C5A059]/30 text-xs font-semibold text-neutral-300 shadow-inner">
+                <span className="flex h-2 w-2 relative">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C5A059]"></span>
+                </span>
+                <span>
+                  {lang === 'ku' 
+                    ? 'پرینتی سێ ڕەهەندی و CAD'
+                    : 'Premier 3D Studio'}
+                </span>
+              </div>
             </div>
 
             {/* Headline */}
@@ -100,13 +115,15 @@ export const Hero: React.FC<HeroProps> = ({
                 <span>{lang === 'ku' ? 'ئەژمێری تێچووی پرینت' : 'Instant STL Price Quote'}</span>
               </button>
 
-              <button
-                onClick={onOpenAI}
-                className="flex items-center gap-2 px-5 py-3.5 text-sm font-bold rounded-xl bg-[#C5A059]/10 hover:bg-[#C5A059]/20 text-[#D4AF37] border border-[#C5A059]/30 transition-all"
+              <a
+                href="https://wa.me/9647508529446"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-3.5 text-sm font-bold rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition-all shadow-md"
               >
-                <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-                <span>{lang === 'ku' ? 'ڕاوێژکاری 3D AI' : '3D Tech Assistant'}</span>
-              </button>
+                <PhoneCall className="w-4 h-4 text-emerald-400 animate-pulse" />
+                <span>{lang === 'ku' ? 'پەیوەندیمان پێوە بکە (واتسئاپ)' : 'Contact Us (WhatsApp)'}</span>
+              </a>
             </div>
 
             {/* Feature Checkmarks */}
@@ -127,102 +144,131 @@ export const Hero: React.FC<HeroProps> = ({
 
           </div>
 
-          {/* Interactive Visual 3D Printer Farm Preview Widget */}
+          {/* Interactive Visual 3D Architectural Model Creation Marketing Showcase */}
           <div className="lg:col-span-5 relative">
-            <div className="relative rounded-2xl p-1 bg-gradient-to-b from-[#C5A059]/40 via-neutral-800/40 to-[#050505] shadow-2xl shadow-[#C5A059]/10 backdrop-blur-xl">
-              <div className="bg-[#0c0c0c] rounded-[14px] p-5 border border-[#C5A059]/20 space-y-5">
+            <div className="relative rounded-3xl p-1 bg-gradient-to-b from-[#C5A059]/40 via-neutral-800/40 to-[#050505] shadow-2xl shadow-[#C5A059]/15 backdrop-blur-xl">
+              <div className="bg-[#0c0c0c] rounded-[22px] p-5 border border-[#C5A059]/30 space-y-5 overflow-hidden">
                 
-                {/* Header bar of 3D Printer Farm */}
-                <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
-                  <div className="flex items-center gap-2">
-                    <Printer className="w-4 h-4 text-[#C5A059]" />
-                    <span className="text-xs font-mono text-neutral-300">Kurd3D Printer Farm v2.4</span>
+                {/* Header bar */}
+                <div className="flex items-center justify-between pb-3.5 border-b border-neutral-800">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-1.5 rounded-xl bg-[#C5A059]/20 border border-[#C5A059]/40">
+                      <BrandLogo size="sm" variant="gold" showText={false} />
+                    </div>
+                    <div>
+                      <span className="text-xs font-black text-white block">
+                        {lang === 'ku' ? 'دروستکردنی مۆدێلی تەلارسازی' : '3D Architectural Model Production'}
+                      </span>
+                      <span className="text-[10px] text-[#D4AF37] font-semibold">
+                        {lang === 'ku' ? 'لە فایلی CADەوە بۆ ماکێتی بەرجەستە' : 'From CAD Design to Physical Scale Model'}
+                      </span>
+                    </div>
                   </div>
-                  <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-[#C5A059]/20 text-[#D4AF37] border border-[#C5A059]/30">
-                    {lang === 'ku' ? '٤ چاپکەر چالاکن' : '4 Printers Active'}
+                  <span className="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 animate-pulse">
+                    {lang === 'ku' ? 'کوالێتی 0.05mm' : '0.05mm Precision'}
                   </span>
                 </div>
 
-                {/* KPI Metrics Widgets */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[#121212] p-3.5 rounded-xl border border-neutral-800">
-                    <div className="flex items-center justify-between text-neutral-400 text-xs mb-1">
-                      <span>{lang === 'ku' ? 'کۆی گرام پرینتکراو' : 'Printed Filament'}</span>
-                      <Box className="w-3.5 h-3.5 text-[#C5A059]" />
-                    </div>
-                    <p className="text-lg font-bold text-white">148.5 kg</p>
-                    <span className="text-[10px] text-[#C5A059] font-semibold">↑ High Grade Polymers</span>
-                  </div>
+                {/* Featured Architectural Creation Photo Gallery Carousel showing Process Steps */}
+                <div className="space-y-3">
+                  <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden border border-neutral-800 group shadow-lg bg-neutral-950">
+                    <img
+                      src={archCadMonitorImg}
+                      alt={lang === 'ku' ? 'پڕۆسەی دیزاین و پرینتی مۆدێلی تەلارسازی' : 'Architectural Model CAD & Print Process'}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
-                  <div className="bg-[#121212] p-3.5 rounded-xl border border-neutral-800">
-                    <div className="flex items-center justify-between text-neutral-400 text-xs mb-1">
-                      <span>{lang === 'ku' ? 'ڕێژەی سەرکەوتن' : 'Print Success Rate'}</span>
-                      <Zap className="w-3.5 h-3.5 text-amber-400" />
+                    {/* Top Tag Badges */}
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-xl bg-black/80 backdrop-blur-md border border-[#C5A059]/50 text-[#D4AF37] text-[11px] font-bold">
+                        {lang === 'ku' ? 'قۆناغی ١: دیزاینی 3D CAD & ماکێت' : 'Stage 1: 3D CAD & Physical Model'}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-xl bg-emerald-500/90 text-slate-950 text-[10px] font-black uppercase">
+                        {lang === 'ku' ? 'پڕۆسەی دروستکردن' : 'In Production'}
+                      </span>
                     </div>
-                    <p className="text-lg font-bold text-white">99.4%</p>
-                    <span className="text-[10px] text-emerald-400 font-semibold">Zero Deformation</span>
-                  </div>
-                </div>
 
-                {/* Live Active Job Widget */}
-                <div className="bg-[#121212] p-3.5 rounded-xl border border-[#C5A059]/20 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-neutral-300">
-                    <span className="flex items-center gap-1.5 font-semibold text-[#D4AF37]">
-                      <Activity className="w-3.5 h-3.5 animate-pulse text-[#C5A059]" />
-                      Bambu Lab X1-Carbon #1 (Printing)
-                    </span>
-                    <span className="text-emerald-400 text-[11px] font-mono">78% • 34 min left</span>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] text-neutral-400">
-                      <span>Job: Drone_Arm_PA12_CF.stl</span>
-                      <span>Nozzle: 280°C | Bed: 90°C</span>
-                    </div>
-                    <div className="w-full bg-neutral-800 h-2 rounded-full overflow-hidden">
-                      <div className="bg-gradient-to-r from-[#D4AF37] to-[#C5A059] h-full rounded-full transition-all duration-500 w-[78%]" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* AI Material Recommendation Pill */}
-                <div className="p-3 rounded-xl bg-[#C5A059]/10 border border-[#C5A059]/30 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#C5A059]/20 flex items-center justify-center text-[#D4AF37]">
-                      <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-white">
-                        {lang === 'ku' ? 'پێشنیاری ماددەی 3D' : 'Material Advisory'}
-                      </p>
-                      <p className="text-[11px] text-neutral-300">
-                        {lang === 'ku' ? 'بۆ کاری دەرەوە PETG یان Carbon Fiber بپێشنیازدەکریت.' : 'PETG or Carbon Fiber recommended for outdoor UV loads.'}
+                    {/* Bottom Photo Title & Info */}
+                    <div className="absolute bottom-3 left-3 right-3 space-y-1">
+                      <h4 className="text-sm font-black text-white drop-shadow-md">
+                        {lang === 'ku' ? '١. گۆڕینی نەخشە و دیزاینی 3D CAD بۆ ماکێتی بەرجەستە' : '1. Converting 3D CAD Blueprints to Physical Models'}
+                      </h4>
+                      <p className="text-[11px] text-neutral-300 line-clamp-1">
+                        {lang === 'ku' ? 'هاوتایی بەرز لەنێوان فایلی شاشە و مۆدێلی پرینکراوی سێ ڕەهەندی' : 'Seamless alignment between digital 3D model and physical scale print'}
                       </p>
                     </div>
                   </div>
-                  <button 
-                    onClick={() => onNavigate('system-demo')}
-                    className="p-1.5 rounded-lg bg-[#C5A059] hover:bg-[#D4AF37] text-neutral-950 font-bold text-xs"
-                    title="بینینی چاپکەرەکان"
-                  >
-                    <Play className="w-3.5 h-3.5" />
-                  </button>
+
+                  {/* 3 Secondary Process Stage Thumbnail Photos */}
+                  <div className="grid grid-cols-3 gap-2.5">
+                    <div className="relative h-20 rounded-xl overflow-hidden border border-[#C5A059]/40 group cursor-pointer shadow-md">
+                      <img
+                        src={archCadMonitorImg}
+                        alt="3D CAD Screen & Model"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />
+                      <span className="absolute bottom-1 left-1.5 right-1.5 text-[9px] font-bold text-white bg-black/80 px-1 py-0.5 rounded text-center truncate">
+                        {lang === 'ku' ? '١. نەخشەی 3D CAD' : '1. 3D CAD File'}
+                      </span>
+                    </div>
+
+                    <div className="relative h-20 rounded-xl overflow-hidden border border-neutral-800 group cursor-pointer shadow-md">
+                      <img
+                        src={archModelHandImg}
+                        alt="Hand placing section model"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />
+                      <span className="absolute bottom-1 left-1.5 right-1.5 text-[9px] font-bold text-white bg-black/80 px-1 py-0.5 rounded text-center truncate">
+                        {lang === 'ku' ? '٢. دابەشکردنی نهۆمەکان' : '2. Floor Assembly'}
+                      </span>
+                    </div>
+
+                    <div className="relative h-20 rounded-xl overflow-hidden border border-neutral-800 group cursor-pointer shadow-md">
+                      <img
+                        src={archAcrylicSectionImg}
+                        alt="Acrylic encased section model"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />
+                      <span className="absolute bottom-1 left-1.5 right-1.5 text-[9px] font-bold text-white bg-black/80 px-1 py-0.5 rounded text-center truncate">
+                        {lang === 'ku' ? '٣. سندوقی ئەکریلیک' : '3. Acrylic Showcase'}
+                      </span>
+                    </div>
+                  </div>
                 </div>
+
+                {/* Direct Action Marketing Button */}
+                <a
+                  href="https://wa.me/9647508529446?text=%D8%B3%DA%B5%D8%A7%D9%88%203D%20Printer%20Kurdistan%D8%8C%20%D8%AF%DA%D9%8E%D9%85%DB%95%D9%88%DB%8C%20%D9%81%D8%A7%DB%8C%D9%82%DB%8C%20CAD%20%D8%A8%D9%86%DB%8E%D8%B1%D9%85%20%D8%A8%DB%8C%DA%A9%D9%87%20%D9%85%DB%8C%20%D9%85%DB%8B%D8%AF%DB%8E%D9%84%DB%8C%20%D8%AA%DB%95%D9%84%D8%A7%D8%B1%D8%B3%D8%A7%D8%B2%DB%8C%203D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2.5 py-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-black transition-all shadow-lg"
+                >
+                  <PhoneCall className="w-4 h-4 text-emerald-400 animate-pulse" />
+                  <span>{lang === 'ku' ? 'ناردنی نەخشەی تەلارسازی لە واتسئاپ (07508529446)' : 'Send Architectural CAD via WhatsApp'}</span>
+                </a>
 
               </div>
             </div>
 
             {/* Badge floating count */}
-            <div className="absolute -bottom-5 -right-4 bg-[#0a0a0a]/95 border border-[#C5A059]/30 px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur-md">
-              <div className="w-10 h-10 rounded-xl bg-[#C5A059]/20 text-[#D4AF37] flex items-center justify-center font-bold">
-                520+
+            <div className="absolute -bottom-5 -right-4 bg-[#0a0a0a]/95 border border-[#C5A059]/40 px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md z-20">
+              <div className="w-10 h-10 rounded-xl bg-[#C5A059]/20 text-[#D4AF37] border border-[#C5A059]/30 flex items-center justify-center font-black">
+                150+
               </div>
               <div>
                 <p className="text-xs font-bold text-white">
-                  {lang === 'ku' ? 'پرۆتۆتایپی تەواوبوو' : 'Completed 3D Prints'}
+                  {lang === 'ku' ? 'ماکێتی تەلارسازی دروستکراو' : 'Architectural Models Built'}
                 </p>
                 <p className="text-[10px] text-neutral-400">
-                  {lang === 'ku' ? 'هەولێر، سلێمانی، دهۆک، کەرکووک' : 'Erbil, Sulaimani, Duhok, Kirkuk'}
+                  {lang === 'ku' ? 'لە سەرانسەری کوردستان و عێراق' : 'Across Kurdistan & Iraq'}
                 </p>
               </div>
             </div>

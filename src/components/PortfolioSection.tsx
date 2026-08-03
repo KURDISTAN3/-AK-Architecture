@@ -9,6 +9,7 @@ import {
   Box,
   Layers
 } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface PortfolioSectionProps {
   lang: Language;
@@ -36,9 +37,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang }) => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#D4AF37] text-xs font-bold">
-            <Box className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>{lang === 'ku' ? 'پڕۆژە ئەنجامدراوەکانمان' : 'Completed 3D Works'}</span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#D4AF37] text-xs font-bold">
+            <BrandLogo size="sm" variant="gold" showText={false} />
+            <span>{lang === 'ku' ? 'پڕۆژە ئەنجامدراوەکانی 3D Printer Kurdistan' : '3D Printer Kurdistan Showcase'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {lang === 'ku' ? 'نموونەی پڕۆژەکانی پرینتی 3D و پرۆتۆتایپ' : 'Featured 3D Printing & Prototyping Showcase'}

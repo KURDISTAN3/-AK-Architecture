@@ -11,8 +11,12 @@ import {
   Printer,
   Box,
   Layers,
-  PhoneCall
+  PhoneCall,
+  Lock,
+  UserCheck
 } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
+import { useAuth } from '../context/AuthContext';
 
 interface QuoteEstimatorProps {
   lang: Language;
@@ -20,9 +24,11 @@ interface QuoteEstimatorProps {
 }
 
 export const QuoteEstimator: React.FC<QuoteEstimatorProps> = ({ lang, onNavigate }) => {
+  const { user, signInWithGoogle } = useAuth();
+  
   const [selection, setSelection] = useState<Print3DQuoteSelection>({
     material: 'PLA',
-    estimatedGramWeight: 120,
+    estimatedGramWeight: 100,
     infillPercentage: 20,
     layerHeightMm: 0.2,
     finishOption: 'standard',
@@ -31,14 +37,41 @@ export const QuoteEstimator: React.FC<QuoteEstimatorProps> = ({ lang, onNavigate
 
   const [loading, setLoading] = useState(false);
   const [quoteResult, setQuoteResult] = useState<Print3DQuoteResult>({
-    estimatedUSD: 18,
-    estimatedIQD: '27,000',
+    estimatedUSD: 50,
+    estimatedIQD: '75,000',
     estimatedHours: '٤ - ٦ کاتژمێر',
-    gramWeight: 120
+    gramWeight: 100
   });
 
+  const computeLocalQuote = (sel: Print3DQuoteSelection): Print3DQuoteResult => {
+    const grams = Math.max(1, sel.estimatedGramWeight || 10);
+    const qty = Math.max(1, sel.quantity || 1);
+    const totalGrams = grams * qty;
+
+    const pricePerGram = 0.50;
+    let baseCost = totalGrams * pricePerGram;
+
+    if (sel.finishOption === 'sanded') baseCost += 10 * qty;
+    if (sel.finishOption === 'painted') baseCost += 25 * qty;
+    if (sel.urgentService) baseCost *= 1.25;
+
+    const totalUSD = Math.round(baseCost);
+    const totalIQD = (totalUSD * 1500).toLocaleString('en-US');
+    const hours = Math.ceil(totalGrams / 25);
+
+    return {
+      estimatedUSD: totalUSD,
+      estimatedIQD: totalIQD,
+      estimatedHours: `${hours} - ${hours + 2} کاتژمێر`,
+      gramWeight: totalGrams
+    };
+  };
+
   const handleRecalculate = async (sel: Print3DQuoteSelection) => {
-    setLoading(true);
+    // Instant zero-latency UI update
+    const immediateQuote = computeLocalQuote(sel);
+    setQuoteResult(immediateQuote);
+
     try {
       const res = await fetch('/api/quote', {
         method: 'POST',
@@ -48,34 +81,9 @@ export const QuoteEstimator: React.FC<QuoteEstimatorProps> = ({ lang, onNavigate
       if (res.ok) {
         const data = await res.json();
         setQuoteResult(data);
-      } else {
-        // Local calculation fallback
-        let pricePerGram = 0.10;
-        if (sel.material === 'PETG') pricePerGram = 0.12;
-        if (sel.material === 'ABS') pricePerGram = 0.14;
-        if (sel.material === 'SLA_Resin') pricePerGram = 0.25;
-        if (sel.material === 'CarbonFiber') pricePerGram = 0.35;
-
-        let baseCost = sel.estimatedGramWeight * pricePerGram;
-        if (sel.infillPercentage > 50) baseCost *= 1.25;
-        if (sel.layerHeightMm <= 0.1) baseCost *= 1.30;
-        if (sel.finishOption === 'sanded') baseCost += 15;
-        if (sel.finishOption === 'painted') baseCost += 30;
-
-        const totalUSD = Math.max(5, Math.round(baseCost * sel.quantity));
-        const totalIQD = (totalUSD * 1500).toLocaleString('en-US');
-
-        setQuoteResult({
-          estimatedUSD: totalUSD,
-          estimatedIQD: totalIQD,
-          estimatedHours: `${Math.ceil(sel.estimatedGramWeight / 25)} - ${Math.ceil(sel.estimatedGramWeight / 15)} کاتژمێر`,
-          gramWeight: sel.estimatedGramWeight
-        });
       }
     } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
+      console.error('Quote recalculation network error:', err);
     }
   };
 
@@ -91,9 +99,9 @@ export const QuoteEstimator: React.FC<QuoteEstimatorProps> = ({ lang, onNavigate
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#D4AF37] text-xs font-bold">
-            <Calculator className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>{lang === 'ku' ? 'ئەژمێری فایلی STL و تێچووی 3D' : 'Instant 3D Print Cost Calculator'}</span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#D4AF37] text-xs font-bold">
+            <BrandLogo size="sm" variant="gold" showText={false} />
+            <span>{lang === 'ku' ? 'ئەژمێری فایلی STL و تێچووی 3D Printer Kurdistan' : '3D Printer Kurdistan STL Estimator'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {lang === 'ku' ? 'تێچووی پرینتکردنی سێ ڕەهەندی بخەمڵێنە' : 'Estimate Your 3D Print Cost & Filament'}
@@ -105,38 +113,77 @@ export const QuoteEstimator: React.FC<QuoteEstimatorProps> = ({ lang, onNavigate
           </p>
         </div>
 
-        {/* Wizard Container */}
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
+        {/* Wizard Container with Auth Overlay */}
+        <div className="relative">
+          {/* Non-logged in User Lock Overlay */}
+          {!user && (
+            <div className="absolute inset-0 z-30 rounded-3xl bg-black/85 backdrop-blur-md border-2 border-[#C5A059]/40 flex flex-col items-center justify-center p-6 text-center shadow-2xl space-y-5 animate-fadeIn">
+              <div className="w-16 h-16 rounded-3xl bg-[#C5A059]/20 border-2 border-[#C5A059] flex items-center justify-center shadow-lg shadow-[#C5A059]/30">
+                <Lock className="w-8 h-8 text-[#D4AF37]" />
+              </div>
+
+              <div className="max-w-md space-y-2">
+                <h3 className="text-2xl font-black text-white tracking-tight">
+                  {lang === 'ku' ? 'تۆماربوون بە Gmail پێویستە' : 'Gmail Registration Required'}
+                </h3>
+                <p className="text-sm text-neutral-300 leading-relaxed font-medium">
+                  {lang === 'ku'
+                    ? 'بۆ ئەوەی بتوانیت تێچووی کارەکەت (کێش بە گرام و بەهای پرینت بە $0.50) ئەژمار بکەیت، پێویستە سەرەتا بە هەژماری Gmail خۆت تۆمار بکەیت.'
+                    : 'To calculate your 3D print material cost ($0.50/gram rate), please sign in with your Google Gmail account.'}
+                </p>
+              </div>
+
+              <button
+                onClick={() => signInWithGoogle()}
+                className="px-8 py-4 rounded-2xl bg-white text-neutral-950 font-black text-sm flex items-center justify-center gap-3 shadow-xl hover:bg-neutral-100 hover:scale-105 transition-all cursor-pointer border border-neutral-200"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                </svg>
+                <span>{lang === 'ku' ? 'تۆماربوون و چوونەژوورەوە بە Gmail' : 'Sign in with Google Gmail'}</span>
+              </button>
+
+              <p className="text-[11px] text-[#D4AF37] font-semibold">
+                {lang === 'ku' ? 'تەنها سەردانیکەرانی تۆمارکراو دەتوانن ئەژمێری نرخ بەکاربێنن' : 'Only authenticated users can access the calculation engine'}
+              </p>
+            </div>
+          )}
+
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
           
           {/* Controls Form */}
           <div className="lg:col-span-7 bg-[#0c0c0c] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/30 space-y-6">
             
-            {/* Step 1: Material Selection */}
+            {/* Step 1: Material Standard */}
             <div className="space-y-3">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-neutral-300">
-                {lang === 'ku' ? '١. ماددەی پرینتکردن هەڵبژێرە (Material)' : '1. Select Filament / Resin Material'}
+              <label className="text-xs font-extrabold uppercase tracking-wider text-neutral-300 flex items-center justify-between">
+                <span>{lang === 'ku' ? '١. ماددەی سەرەکی پرینتکردن (Material)' : '1. Standard Material'}</span>
+                <span className="text-[#D4AF37] font-mono text-xs bg-[#C5A059]/20 px-2.5 py-0.5 rounded-full border border-[#C5A059]/30">
+                  {lang === 'ku' ? 'تەنها PLA بەکاردێت' : 'PLA Only'}
+                </span>
               </label>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {[
-                  { id: 'PLA', ku: 'PLA (Standard Polymer)', desc: 'بۆ دیزاینی گشتی و ماکێت' },
-                  { id: 'PETG', ku: 'PETG (Tough & Weatherproof)', desc: 'بۆ کاری بەهێز و دەرەوە' },
-                  { id: 'ABS', ku: 'ABS / ASA (High Temp)', desc: 'بۆ بەشی میکانیکی و گەرمی' },
-                  { id: 'SLA_Resin', ku: 'SLA Resin (Ultra 8K Detail)', desc: 'وردبینی خەیاڵی بۆ فیگەر و پزیشکی' },
-                  { id: 'CarbonFiber', ku: 'PA12 Carbon Fiber', desc: 'تێکەڵەی کاربۆن فایبەر بۆ پیشەسازی' },
-                ].map((mat) => (
-                  <button
-                    key={mat.id}
-                    onClick={() => updateSelection({ material: mat.id as any })}
-                    className={`p-3.5 rounded-2xl text-right text-xs font-bold border transition-all ${
-                      selection.material === mat.id
-                        ? 'bg-[#C5A059]/20 border-[#C5A059] text-white shadow-md'
-                        : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700'
-                    }`}
-                  >
-                    <div className="text-white font-bold">{mat.id}</div>
-                    <div className="text-[11px] text-[#D4AF37] mt-0.5">{mat.ku}</div>
-                  </button>
-                ))}
+              
+              <div className="p-4 rounded-2xl bg-[#C5A059]/15 border-2 border-[#C5A059] flex items-center justify-between">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-base font-extrabold text-white">PLA Premium Filament</span>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-black bg-[#C5A059] text-neutral-950 uppercase">
+                      Standard
+                    </span>
+                  </div>
+                  <p className="text-xs text-neutral-300">
+                    {lang === 'ku' 
+                      ? 'ماددەی ئۆریجیناڵی PLA بە بەرزترین کوالێتی و زۆربوونی ڕەنگەکان.' 
+                      : 'High-precision eco-friendly PLA filament with superior surface finish.'}
+                  </p>
+                </div>
+                <div className="text-right flex-shrink-0 pl-3 dir-ltr">
+                  <div className="text-xl font-black text-[#D4AF37]">$0.50</div>
+                  <div className="text-[10px] text-neutral-400 font-bold">/ {lang === 'ku' ? 'گرام' : 'gram'}</div>
+                </div>
               </div>
             </div>
 
@@ -316,12 +363,13 @@ export const QuoteEstimator: React.FC<QuoteEstimatorProps> = ({ lang, onNavigate
               </button>
             </div>
 
-            <p className="text-[11px] text-neutral-400 text-center leading-relaxed">
-              * نرخەکان لەسەر بنەمای گرام و ماددە دیاریکراون. دوای سەیرکردنی فایلی STL دەستکاری کۆتایی دەکریت.
+            <p className="text-[11px] text-[#D4AF37] text-center font-semibold leading-relaxed">
+              * {lang === 'ku' ? 'نرخەکان ڕێک لەسەر بنەمای ۵۰ سەنت ($0.50 USD) بۆ هەر گرامێک لە ماددەی PLA دیاریکراون.' : 'Pricing is calculated at a fixed rate of $0.50 per gram for premium PLA material.'}
             </p>
 
           </div>
 
+          </div>
         </div>
 
       </div>

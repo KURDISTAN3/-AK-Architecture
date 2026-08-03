@@ -9,6 +9,7 @@ import {
   RefreshCw, 
   Printer
 } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface AIAssistantModalProps {
   lang: Language;
@@ -113,16 +114,16 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
         {/* Header */}
         <div className="p-4 sm:p-5 bg-[#050505] border-b border-[#C5A059]/30 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#C5A059] text-neutral-950 font-bold flex items-center justify-center shadow-md shadow-[#C5A059]/20">
-              <Printer className="w-5 h-5 animate-pulse" />
+            <div className="p-1 rounded-xl bg-neutral-900 border border-[#C5A059]/40 flex items-center justify-center shadow-md shadow-[#C5A059]/20">
+              <BrandLogo size="md" variant="gold" showText={false} />
             </div>
             <div>
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <span>{lang === 'ku' ? 'ڕاوێژکاری 3D Printing (Kurd3D AI)' : 'Kurd3D Gemini AI Advisor'}</span>
+                <span>{lang === 'ku' ? 'ڕاوێژکاری 3D Printer Kurdistan (Gemini AI)' : '3D Printer Kurdistan Gemini AI Advisor'}</span>
                 <span className="w-2 h-2 rounded-full bg-[#C5A059]" />
               </h3>
               <p className="text-[11px] text-[#D4AF37]">
-                {lang === 'ku' ? 'شیکارکاری CAD و خەمڵاندنی پرینت' : 'STL Slicer & Material Guidance'}
+                {lang === 'ku' ? 'شیکارکاری CAD و خەمڵاندنی پرینت (ARCHITECTURE KURDISTAN)' : 'STL Slicer & Material Guidance'}
               </p>
             </div>
           </div>

@@ -277,68 +277,68 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 export const PRICING_PLANS: PricingPlan[] = [
   {
     id: 'starter-print',
-    nameKu: 'پەکەیج پرۆتۆتایپ (Maker & Hobbyist)',
-    nameEn: 'Maker & Hobby Prototype Package',
-    taglineKu: 'بۆ خوێندکاران، داهێنەران و پرۆتۆتایپی ئاسایی',
-    taglineEn: 'Perfect for students, hobbyists, and quick single-part tests',
+    nameKu: 'پەکەیج پرۆتۆتایپی بچووک (50 Gram PLA)',
+    nameEn: 'Small Prototype Package (50g PLA)',
+    taglineKu: 'بۆ خوێندکاران، داهێنەران و پارچەی بچووک',
+    taglineEn: 'Perfect for students, hobbyists, and small test parts',
     priceUSD: 25,
     featuresKu: [
-      'پرینتکردن تا 200 گرام ماددەی PLA/PETG',
-      'دابینکردنی فایلی STL یان وەرگرتنی لە بەکارهێنەر',
-      'کوالێتی Standard (0.2mm Layer Height)',
+      'پرینتکردن تا 50 گرام ماددەی Premium PLA ($0.50/g)',
+      'پشکنینی فایلی STL و دابینکردنی سەلامەتی پرینت',
+      'کوالێتی High Precision (0.2mm - 0.1mm)',
       'پاککردنەوەی Support بەخۆڕایی',
       'گەیاندن بۆ هەولێر، سلێمانی و دهۆک'
     ],
     featuresEn: [
-      'Up to 200g of high-grade PLA/PETG filament',
+      'Up to 50g of premium PLA filament ($0.50/gram rate)',
       'Free STL file inspection & slicing check',
-      'Standard 0.2mm resolution printing',
+      'High Precision 0.2mm / 0.1mm layer height',
       'Free support material removal & cleanup',
       'Doorstep delivery in Erbil, Sulaimani & Duhok'
     ]
   },
   {
     id: 'pro-engineering',
-    nameKu: 'پەکەیج ئەندازیاری و پیشەسازی (Pro Engineering)',
-    nameEn: 'Pro Engineering & Resin Suite',
-    taglineKu: 'بۆ کۆمپانیاکان، نوسینگەکانی تەلارسازی و کاری زۆر ورد',
-    taglineEn: 'Ideal for architectural scale models, SLA resin & Carbon Fiber',
-    priceUSD: 120,
+    nameKu: 'پەکەیج ناوەند (200 Gram PLA)',
+    nameEn: 'Standard Model Package (200g PLA)',
+    taglineKu: 'بۆ کۆمپانیاکان، نوسینگەکانی تەلارسازی و ماکێت',
+    taglineEn: 'Ideal for architectural scale models and engineering parts',
+    priceUSD: 100,
     popular: true,
     featuresKu: [
-      'پرینت تا 1,000 گرام (PLA/PETG/ABS/Resin/Carbon)',
+      'پرینت تا 200 گرام ماددەی Premium PLA ($0.50/g)',
       'چاکسازی فایلی 3D CAD و پشکنینی Tolerance',
-      'کوالێتی High Detail (0.1mm - 25 Micron Resin)',
+      'کوالێتی Ultra High Detail (0.1mm Layer)',
       'پرینتی خێرا لە ماوەی ٢٤ کاتژمێردا (Express Priority)',
-      'لووسکردن و Primer ی سەرەتایی'
+      'لووسکردن و تەواوکردنی ڕووکار'
     ],
     featuresEn: [
-      'Up to 1,000g high-grade Carbon Fiber/SLA Resin',
+      'Up to 200g of premium PLA filament ($0.50/gram rate)',
       '3D CAD File repair & mechanical tolerance fit',
-      'Ultra Fine 0.1mm / 25-micron layer detail',
+      'Ultra Fine 0.1mm layer detail',
       '24-Hour Express printer queue priority',
-      'Surface sanding & smooth primer coat included'
+      'Surface sanding & finishing included'
     ]
   },
   {
     id: 'industrial-batch',
-    nameKu: 'پەکەیجی بەرهەمهێنانی گشتگیر (Industrial Batch)',
-    nameEn: 'Industrial Series & Batch Production',
-    taglineKu: 'بۆ دروستکردنی زنجیرەیی یان ماکێتی گەورەی شار و تاوەرەکان',
-    taglineEn: 'For series manufacturing, custom enclosures, and urban scale models',
-    priceUSD: 450,
+    nameKu: 'پەکەیجی گەورە (1,000 Gram PLA Batch)',
+    nameEn: 'Large Batch Package (1,000g PLA)',
+    taglineKu: 'بۆ دروستکردنی دەستەیی یان ماکێتی گەورەی شار و تاوەرەکان',
+    taglineEn: 'For series manufacturing, custom enclosures, and large architectural models',
+    priceUSD: 500,
     featuresKu: [
-      'پرینتی دەستەیی (Batch Printing) تا 50+ پارچە',
+      'پرینت تا 1,000 گرام (1 KG) ماددەی PLA ($0.50/g)',
       'دیزاینی کامل لە سەرەتاوە بە SolidWorks/Fusion360',
-      'بۆیاخی ئایربراش و تەواوکردنی ڕەنگی تایبەت',
+      'بۆیاخی دەستی و تەواوکردنی ڕەنگی تایبەت',
       'تێستکردنی فیزیكی و بڕوانامەی کوالێتی ماددە',
       'پشتیوانی ڕاوێژکاری ئەندازیاری ڕاستەوخۆ'
     ],
     featuresEn: [
-      'Batch production runs up to 50+ identical units',
+      'Up to 1,000g (1 KG) premium PLA filament ($0.50/gram rate)',
       'Full custom 3D CAD design service included',
-      'Airbrush custom painting & metallic coat finish',
-      'Stress test verification & material certificate',
+      'Custom finishing & airbrush paint available',
+      'Dimensional accuracy verification',
       'Dedicated engineering consultant on-call'
     ]
   }

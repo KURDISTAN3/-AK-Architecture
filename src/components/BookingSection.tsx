@@ -11,6 +11,7 @@ import {
   Upload,
   Box
 } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface BookingSectionProps {
   lang: Language;
@@ -41,9 +42,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#D4AF37] text-xs font-bold">
-            <Printer className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>{lang === 'ku' ? 'ناردنی فایلی STL و پەیوەندی' : 'Submit 3D Model STL File'}</span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#D4AF37] text-xs font-bold">
+            <BrandLogo size="sm" variant="gold" showText={false} />
+            <span>{lang === 'ku' ? 'داواکاری پرینت لە 3D Printer Kurdistan' : '3D Printer Kurdistan Direct Order'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {lang === 'ku' ? 'فایلی CAD / STL نێرە بۆ پرینتکردن' : 'Order Your Custom 3D Print Job Today'}
@@ -80,12 +81,17 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800">
-                <Phone className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+              <a 
+                href="https://wa.me/9647508529446"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-emerald-500/50 transition-all group"
+              >
+                <Phone className="w-5 h-5 text-emerald-400 flex-shrink-0 group-hover:scale-110 transition-transform" />
                 <div className="dir-ltr text-right font-mono text-sm font-bold text-white">
-                  +964 (0) 750 333 3D3D
+                  +964 (0) 750 852 9446
                 </div>
-              </div>
+              </a>
 
               <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800">
                 <Mail className="w-5 h-5 text-[#D4AF37] flex-shrink-0" />
@@ -147,7 +153,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="0750 XXX XX XX"
+                      placeholder="0750 852 9446"
                       className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-neutral-800 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#C5A059] dir-ltr text-right"
                     />
                   </div>
@@ -180,11 +186,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
                       onChange={(e) => setFormData({ ...formData, material: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-neutral-800 text-xs text-white focus:outline-none focus:border-[#C5A059]"
                     >
-                      <option value="PLA">PLA (Standard High Detail)</option>
-                      <option value="PETG">PETG (Tough Weatherproof)</option>
-                      <option value="ABS">ABS / ASA (High Temp / Industrial)</option>
-                      <option value="SLA_Resin">SLA 8K Precision Resin</option>
-                      <option value="CarbonFiber">PA12 Carbon Fiber Composite</option>
+                      <option value="PLA">PLA Premium Filament ($0.50 / Gram)</option>
                     </select>
                   </div>
                 </div>

@@ -55,18 +55,13 @@ async function startServer() {
       const systemInstruction = `تۆ ڕاوێژکاری ژیری دەستکردی لێهاتووی ستۆدیۆی Kurd3D (Kurd3D - 3D Printing & Custom Prototyping Studio) یت.
 ئەرکی سەرەکی تۆ:
 - وەڵامدانەوەی بەکارهێنەران بە زمانی کوردی سۆرانی (و ئینگلیزی ئەگەر بەکارهێنەر ویستی)، بە شێوازێکی پڕۆفێشۆناڵ، تەکنیکی و ڕێنماییکەر.
-- ڕوون کردنەوەی خزمەتگوزارییەکانی پرینتی سێ ڕەهەندی (3D Printing):
-  1. FDM High-Speed Printing (PLA, PETG, ABS, TPU, Carbon Fiber)
-  2. SLA Ultra-Precision Resin Printing (بۆ کاری پزیشکی، خشڵ و فیگەر و مۆدێلی زۆر ورد)
-  3. دیزاینی CAD & 3D Modeling (گۆڕینی بیرۆکە یان وێنە بۆ فایلی STL/STEP)
-  4. دروستکردنەوەی پارچەی شکاو (Reverse Engineering & Spare Parts)
-  5. مۆدێلی تەلارسازی و بیناسازی (Architectural Scale Models)
-- بەخشینی ڕێنمایی لەسەر هەڵبژاردنی ماددە:
-  - PLA: بۆ مۆدێلی ئاسایی، کاری قوتابخانە، تەلارسازی.
-  - PETG: بۆ پارچەی بەهێز، ئاو بڕ، بەرگەگری پلەی گەرمی.
-  - ABS/ASA: بۆ پارچەی پیشەسازی و ئۆتۆمبێل کە بەرگەی گەرمی و ڕۆن دەگرێت.
-  - Resin (SLA): بۆ فیگەر و کاری زۆر ورد کە پێویستی بە رووی لووس و بەشە زۆر بچووکەکانە.
-  - Carbon Fiber: بۆ پارچەی زۆر بەهێزی میکانیکی و فڕۆکەی بێشۆفێر (Drone).
+- روون کردنەوەی مەرج و ستانداردەکانی کارکردنمان:
+  1. ئێمە تەنها کار لەسەر ماددەی PLA (PLA Filament) دەکەین بە بەرزترین کوالێتی و وردبینی.
+  2. هەژمارکردنی تێچووی پرینتکردن ڕێک ۵۰ سەنت ($0.50 USD) ە بۆ هەر گرامێک.
+- خزمەتگوزارییەکانی پرینتی سێ ڕەهەندی (3D Printing):
+  1. FDM High-Speed Printing بە ماددەی Premium PLA
+  2. دیزاینی CAD & 3D Modeling (گۆڕینی بیرۆکە یان وێنە بۆ فایلی STL/STEP)
+  3. دروستکردنەوەی پارچەی شکاو و مۆدێلی تەلارسازی (Architectural Scale Models)
 - پەیامەکانت ڕوون، کورت، و پڕ لە فایدەی تەکنیکی بن.`;
 
       const formattedContents = history && Array.isArray(history) && history.length > 0
@@ -101,55 +96,59 @@ async function startServer() {
 
   // Calculate 3D printing project quote API
   app.post('/api/quote', (req, res) => {
-    const { material, weightGrams, infillPercent, layerHeight, finishOption, quantity, urgentService } = req.body;
+    const { weightGrams, estimatedGramWeight, quantity, finishOption, urgentService } = req.body;
     
-    const weight = Math.max(10, Number(weightGrams) || 100);
+    const weight = Math.max(1, Number(estimatedGramWeight ?? weightGrams) || 100);
     const qty = Math.max(1, Number(quantity) || 1);
 
-    // Base cost per gram USD
-    let costPerGram = 0.08; // PLA base
-    if (material === 'petg') costPerGram = 0.10;
-    if (material === 'abs') costPerGram = 0.12;
-    if (material === 'tpu') costPerGram = 0.15;
-    if (material === 'resin') costPerGram = 0.22;
-    if (material === 'carbon_fiber') costPerGram = 0.28;
-
-    // Infill factor
-    const infill = Number(infillPercent) || 20;
-    const infillFactor = 0.8 + (infill / 100) * 0.4;
-
-    // Layer height factor (finer layers take more time)
-    let layerMultiplier = 1.0;
-    if (layerHeight === '0.1') layerMultiplier = 1.4;
-    if (layerHeight === '0.15') layerMultiplier = 1.2;
-
+    // Standard rate: $0.50 USD per gram for PLA
+    const costPerGram = 0.50;
+    
+    let totalGrams = weight * qty;
+    let baseMaterialCost = totalGrams * costPerGram;
+    
     // Finish cost
     let finishFee = 0;
     if (finishOption === 'sanded') finishFee = 10;
     if (finishOption === 'painted') finishFee = 25;
-    if (finishOption === 'electroplated') finishFee = 45;
 
-    let totalGrams = weight * qty;
-    let baseMaterialCost = totalGrams * costPerGram * infillFactor * layerMultiplier;
-    let setupFee = 8; // standard setup / machine prep
-    
-    let subtotal = setupFee + baseMaterialCost + (finishFee * qty);
+    let subtotal = baseMaterialCost + (finishFee * qty);
 
     if (urgentService) {
-      subtotal *= 1.3; // 30% rush fee for 24h express print queue
+      subtotal *= 1.25; // 25% express fee
     }
 
-    const estimatedUSD = Math.round(Math.max(15, subtotal));
+    const estimatedUSD = Math.round(subtotal);
     const estimatedIQD = (estimatedUSD * 1500).toLocaleString('en-US');
 
     // Estimate print hours
-    const hours = Math.ceil((totalGrams / 25) * layerMultiplier);
+    const hours = Math.ceil((totalGrams / 25));
 
     res.json({
       estimatedUSD,
       estimatedIQD,
-      estimatedHours: `${hours} - ${hours + 4} کاتژمێر (Hours)`,
-      gramWeight: totalGrams
+      estimatedHours: `${hours} - ${hours + 2} کاتژمێر`,
+      gramWeight: totalGrams,
+      ratePerGramUSD: 0.50
+    });
+  });
+
+  // Notify WhatsApp registration endpoint
+  app.post('/api/notify-registration', (req, res) => {
+    const { displayName, email, uid, photoURL } = req.body;
+    const ownerWhatsApp = '9647508529446';
+
+    const messageText = `🔔 ئاگەدارکەرەوەی تۆماربوونی نوێ لە Kurd3D!\n\n👤 ناو: ${displayName || 'دیارینەکراو'}\n📧 ئیمەیڵ: ${email || 'دیارینەکراو'}\n🆔 ID: ${uid || 'N/A'}\n⏰ کات: ${new Date().toLocaleString('en-US', { timeZone: 'Asia/Baghdad' })}\n\nسەردانیکەر بە سەرکەوتوویی بە Gmail خۆی تۆماربوو.`;
+
+    const whatsappUrl = `https://wa.me/${ownerWhatsApp}?text=${encodeURIComponent(messageText)}`;
+
+    console.log(`[WhatsApp Alert] New user registered: ${displayName} (${email})`);
+
+    res.json({
+      success: true,
+      whatsappUrl,
+      messageText,
+      ownerWhatsApp
     });
   });
 
