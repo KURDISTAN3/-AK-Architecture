@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-3 cursor-pointer group"
         >
           <div className="p-1 rounded-xl bg-neutral-900 border border-[#C5A059]/40 flex items-center justify-center shadow-lg shadow-[#C5A059]/20 group-hover:border-[#C5A059] transition-all">
-            <BrandLogo size="md" variant="gold" showText={false} />
+            <BrandLogo size="md" variant="white" showText={false} />
           </div>
           <div>
             <div className="flex items-center gap-2">

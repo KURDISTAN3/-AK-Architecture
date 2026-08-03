@@ -11,7 +11,54 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json());
+  // 1. Disable X-Powered-By header to prevent server fingerprinting
+  app.disable('x-powered-by');
+
+  // 2. Strict request body limit to prevent JSON payload flooding
+  app.use(express.json({ limit: '50kb' }));
+
+  // 3. Security Headers Middleware (OWASP Security Standard)
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('X-XSS-Protection', '1; mode=block');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+  });
+
+  // 4. Rate Limiter Middleware for API endpoints (protects against DoS / brute-force)
+  const rateLimitMap = new Map<string, { count: number; firstReset: number }>();
+  const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+  const MAX_REQUESTS_PER_WINDOW = 30; // Max 30 requests per minute per IP
+
+  app.use('/api/', (req, res, next) => {
+    const ip = req.headers['x-forwarded-for']?.toString().split(',')[0].trim() || req.ip || 'unknown';
+    const now = Date.now();
+    const clientData = rateLimitMap.get(ip) || { count: 0, firstReset: now + RATE_LIMIT_WINDOW_MS };
+
+    if (now > clientData.firstReset) {
+      clientData.count = 1;
+      clientData.firstReset = now + RATE_LIMIT_WINDOW_MS;
+    } else {
+      clientData.count += 1;
+    }
+
+    rateLimitMap.set(ip, clientData);
+
+    if (clientData.count > MAX_REQUESTS_PER_WINDOW) {
+      res.status(429).json({ error: 'داواکاری زۆر بەردەست بوو. تکایە تۆزێک ڕابووەستە (Too many requests, please wait).' });
+      return;
+    }
+    next();
+  });
+
+  // Helper for input sanitization
+  const sanitizeStr = (str: any, maxLen = 500): string => {
+    if (typeof str !== 'string') return '';
+    return str.replace(/[<>]/g, '').slice(0, maxLen).trim();
+  };
 
   // Initialize Gemini AI Client lazily or at server boot
   let ai: GoogleGenAI | null = null;
@@ -135,10 +182,12 @@ async function startServer() {
 
   // Notify WhatsApp registration endpoint
   app.post('/api/notify-registration', (req, res) => {
-    const { displayName, email, uid, photoURL } = req.body;
+    const displayName = sanitizeStr(req.body.displayName, 100);
+    const email = sanitizeStr(req.body.email, 120);
+    const uid = sanitizeStr(req.body.uid, 100);
     const ownerWhatsApp = '9647508529446';
 
-    const messageText = `🔔 ئاگەدارکەرەوەی تۆماربوونی نوێ لە Kurd3D!\n\n👤 ناو: ${displayName || 'دیارینەکراو'}\n📧 ئیمەیڵ: ${email || 'دیارینەکراو'}\n🆔 ID: ${uid || 'N/A'}\n⏰ کات: ${new Date().toLocaleString('en-US', { timeZone: 'Asia/Baghdad' })}\n\nسەردانیکەر بە سەرکەوتوویی بە Gmail خۆی تۆماربوو.`;
+    const messageText = `🔔 ئاگاداری تۆماربوونی نوێ لە Kurd3D!\n\n👤 ناو: ${displayName || 'دیارینەکراو'}\n📧 ئیمەیڵ: ${email || 'دیارینەکراو'}\n🆔 ID: ${uid || 'N/A'}\n⏰ کات: ${new Date().toLocaleString('en-US', { timeZone: 'Asia/Baghdad' })}\n\nسەردانیکەر بە سەرکەوتوویی بە Gmail خۆی تۆماربوو.`;
 
     const whatsappUrl = `https://wa.me/${ownerWhatsApp}?text=${encodeURIComponent(messageText)}`;
 

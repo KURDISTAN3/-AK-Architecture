@@ -100,7 +100,7 @@ export const QuoteEstimator: React.FC<QuoteEstimatorProps> = ({ lang, onNavigate
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#D4AF37] text-xs font-bold">
-            <BrandLogo size="sm" variant="gold" showText={false} />
+            <BrandLogo size="sm" variant="white" showText={false} />
             <span>{lang === 'ku' ? 'ئەژمێری فایلی STL و تێچووی 3D Printer Kurdistan' : '3D Printer Kurdistan STL Estimator'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">

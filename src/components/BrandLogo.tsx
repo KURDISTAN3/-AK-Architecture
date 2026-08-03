@@ -11,7 +11,7 @@ interface BrandLogoProps {
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
   size = 'md',
-  variant = 'gold',
+  variant = 'white',
   showText = true,
   subtitle = 'ARCHITECTURE KURDISTAN',
 }) => {
@@ -25,7 +25,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   }[size];
 
   const colorClasses = {
-    gold: 'text-[#C5A059]',
+    gold: 'text-white',
     white: 'text-white',
     dark: 'text-neutral-950',
     monochrome: 'text-neutral-200',

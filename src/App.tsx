@@ -10,10 +10,13 @@ import { PricingSection } from './components/PricingSection';
 import { BookingSection } from './components/BookingSection';
 import { AIAssistantModal } from './components/AIAssistantModal';
 import { Footer } from './components/Footer';
+import { useAuth } from './context/AuthContext';
+import { CheckCircle2, MessageSquare, X } from 'lucide-react';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('ku');
   const [aiModalOpen, setAiModalOpen] = useState(false);
+  const { user, whatsappAlertUrl, clearWhatsAppAlert } = useAuth();
 
   // Update HTML document direction and language attribute based on selected language
   useEffect(() => {

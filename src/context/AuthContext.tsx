@@ -5,6 +5,8 @@ import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
 interface AuthContextType {
   user: User | null;
   loading: boolean;
+  whatsappAlertUrl: string | null;
+  clearWhatsAppAlert: () => void;
   signInWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
 }
@@ -12,6 +14,8 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType>({
   user: null,
   loading: true,
+  whatsappAlertUrl: null,
+  clearWhatsAppAlert: () => {},
   signInWithGoogle: async () => {},
   logout: async () => {},
 });
@@ -19,6 +23,7 @@ const AuthContext = createContext<AuthContextType>({
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [whatsappAlertUrl, setWhatsappAlertUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
@@ -28,13 +33,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => unsubscribe();
   }, []);
 
+  const clearWhatsAppAlert = () => setWhatsappAlertUrl(null);
+
   const signInWithGoogle = async () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const signedInUser = result.user;
 
       if (signedInUser) {
-        // 1. Save user to Firestore database
+        // 1. Save user to Firestore database in background
         try {
           const userRef = doc(db, 'users', signedInUser.uid);
           const userSnap = await getDoc(userRef);
@@ -51,13 +58,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             },
             { merge: true }
           );
+
+          // Save to instant registrations log for owner review
+          const logRef = doc(db, 'registrations', `${signedInUser.uid}_${Date.now()}`);
+          await setDoc(logRef, {
+            uid: signedInUser.uid,
+            displayName: signedInUser.displayName || '',
+            email: signedInUser.email || '',
+            photoURL: signedInUser.photoURL || '',
+            registeredAt: serverTimestamp(),
+          });
         } catch (dbErr) {
           console.error('Firestore user save error:', dbErr);
         }
 
-        // 2. Notify backend server & trigger WhatsApp alert message for owner
+        // 2. Silent backend notification trigger (completely invisible to registering user)
         try {
-          const notifyRes = await fetch('/api/notify-registration', {
+          await fetch('/api/notify-registration', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -67,16 +84,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               photoURL: signedInUser.photoURL,
             }),
           });
-
-          if (notifyRes.ok) {
-            const data = await notifyRes.json();
-            if (data.whatsappUrl) {
-              // Open WhatsApp alert tab/window automatically to notify the owner
-              window.open(data.whatsappUrl, '_blank');
-            }
-          }
         } catch (notifyErr) {
-          console.error('WhatsApp notify error:', notifyErr);
+          console.error('Background notify error:', notifyErr);
         }
       }
     } catch (error) {
@@ -94,7 +103,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, signInWithGoogle, logout }}>
+    <AuthContext.Provider value={{ user, loading, whatsappAlertUrl, clearWhatsAppAlert, signInWithGoogle, logout }}>
       {children}
     </AuthContext.Provider>
   );

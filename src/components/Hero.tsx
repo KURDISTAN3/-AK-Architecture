@@ -50,7 +50,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Logo Badge & Status Pill */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <div className="p-2 rounded-2xl bg-neutral-900 border border-[#C5A059]/40 shadow-xl shadow-[#C5A059]/10 flex items-center gap-2">
-                <BrandLogo size="md" variant="gold" showText={false} />
+                <BrandLogo size="md" variant="white" showText={false} />
                 <div className="text-start dir-ltr">
                   <p className="text-xs font-black text-white tracking-wider">3D PRINTER KURDISTAN</p>
                   <p className="text-[9px] text-[#D4AF37] font-semibold tracking-widest">ARCHITECTURE KURDISTAN</p>
@@ -153,7 +153,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="flex items-center justify-between pb-3.5 border-b border-neutral-800">
                   <div className="flex items-center gap-2.5">
                     <div className="p-1.5 rounded-xl bg-[#C5A059]/20 border border-[#C5A059]/40">
-                      <BrandLogo size="sm" variant="gold" showText={false} />
+                      <BrandLogo size="sm" variant="white" showText={false} />
                     </div>
                     <div>
                       <span className="text-xs font-black text-white block">

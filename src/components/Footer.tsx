@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
         <div className="col-span-2 md:col-span-1 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-1 rounded-xl bg-neutral-900 border border-[#C5A059]/40 flex items-center justify-center shadow-lg shadow-[#C5A059]/20">
-              <BrandLogo size="md" variant="gold" showText={false} />
+              <BrandLogo size="md" variant="white" showText={false} />
             </div>
             <div>
               <span className="font-extrabold text-lg text-white block">
