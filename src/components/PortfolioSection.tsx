@@ -22,7 +22,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang }) => {
   const categories = [
     { id: 'all', ku: 'هەموو پڕۆژەکان', en: 'All Projects' },
     { id: 'architectural', ku: 'ماکێتی تەلارسازی', en: 'Architectural Scale' },
-    { id: 'industrial', ku: 'پیشەسازی و درون', en: 'Industrial & Drone' },
+    { id: 'industrial', ku: 'پارتە پیشەسازییەکان', en: 'Industrial Components' },
     { id: 'medical', ku: 'پزیشکی و ددان', en: 'Medical & Dental' },
     { id: 'creative', ku: 'فیگەر و هەڵکۆڵین', en: 'Figures & Art' },
   ];

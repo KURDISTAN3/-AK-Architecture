@@ -8,7 +8,6 @@ import {
   Clock, 
   Upload, 
   Download,
-  Printer,
   Box,
   Layers,
   PhoneCall,

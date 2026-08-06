@@ -7,7 +7,6 @@ import {
   Mail, 
   Phone, 
   CheckCircle2, 
-  Printer,
   Upload,
   Box
 } from 'lucide-react';
@@ -22,18 +21,39 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
     name: '',
     phone: '',
     email: '',
-    city: 'Erbil',
+    city: 'هەولێر - قەیوان میرادۆر',
     material: 'PLA',
     stlFileName: '',
     details: '',
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [telegramUrl, setTelegramUrl] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phone) return;
+
+    const messageText = 
+      `📦 داواکاری نوێی پرینتی سێ ڕەهەندی (STL Order)\n` +
+      `-----------------------------------\n` +
+      `👤 ناوی کڕیار: ${formData.name}\n` +
+      `📱 ژمارەی مۆبایل: ${formData.phone}\n` +
+      `📍 ناونیشان: ${formData.city}\n` +
+      `🧪 جۆری ماددە: ${formData.material}\n` +
+      `📁 فایلی STL: ${formData.stlFileName || 'فایلەکەم ئامادەیە بۆ ناردن'}\n` +
+      (formData.details ? `📝 زانیاری زیاتر: ${formData.details}\n` : '') +
+      `-----------------------------------\n` +
+      `🏢 ناونیشانی کارگە: هەولێر - قەیوان میرادۆر\n` +
+      `📞 ژمارەی مۆبایل: 0750 852 9446`;
+
+    const encoded = encodeURIComponent(messageText);
+    const tgLink = `https://t.me/share/url?url=&text=${encoded}`;
+    setTelegramUrl(tgLink);
     setSubmitted(true);
+
+    // Open Telegram directly in a new window/tab
+    window.open(tgLink, '_blank');
   };
 
   return (
@@ -61,25 +81,33 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
           {/* Contact Details Card */}
           <div className="lg:col-span-5 bg-[#0c0c0c] border border-[#C5A059]/30 p-6 sm:p-8 rounded-3xl space-y-6">
             <h3 className="text-xl font-bold text-white">
-              {lang === 'ku' ? 'ناوچە و لقەکانی ستۆدیۆی Kurd3D' : 'Studio Locations & Support Hotline'}
+              {lang === 'ku' ? 'ناونیشانی کارگە و پەیوەندی' : 'Studio Address & Support Hotline'}
             </h3>
 
             <div className="space-y-4 text-xs text-neutral-300">
-              <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800">
+              <div className="flex items-start gap-3 p-4 rounded-2xl bg-neutral-900 border border-[#C5A059]/30">
                 <MapPin className="w-5 h-5 text-[#C5A059] flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-white text-sm">{lang === 'ku' ? 'لقی هەولێر (کارگەی سەرەکی پرینتەرەکان)' : 'Erbil Main 3D Printer Farm'}</p>
-                  <p className="text-neutral-400">{lang === 'ku' ? 'شاری خەونەکان، نزیک Empire World' : 'Dream City, Erbil'}</p>
+                  <p className="font-bold text-white text-sm">{lang === 'ku' ? 'ناونیشانی ستۆدیۆ و کارگەی پرینتەرەکان' : '3D Studio & Printer Farm'}</p>
+                  <p className="text-[#D4AF37] font-extrabold text-xs mt-1">{lang === 'ku' ? 'هەولێر - قەیوان میرادۆر' : 'Erbil - Qaiwan Mirador'}</p>
+                  <p className="text-neutral-400 text-[11px] mt-0.5">{lang === 'ku' ? 'کاردەکەین لەسەر پرینتی 3D، دیزاینی CAD و کاری پزیشکی' : 'Central Hub for 3D Printing & CAD Design'}</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800">
-                <MapPin className="w-5 h-5 text-[#C5A059] flex-shrink-0 mt-0.5" />
+              <a 
+                href="https://t.me/share/url?url=&text=%D8%B1%D9%88%D9%88%D9%86%D9%83%D8%B1%D8%AF%D9%86%D9%87%D9%88%D9%87%DB%8C%20%D9%BE%D8%B1%DB%8C%D9%86%D8%AA%20%D9%84%D9%87%20Kurd3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 p-3.5 rounded-2xl bg-sky-950/40 border border-sky-500/40 hover:border-sky-400 transition-all group"
+              >
+                <Send className="w-5 h-5 text-sky-400 flex-shrink-0 group-hover:scale-110 transition-transform" />
                 <div>
-                  <p className="font-bold text-white text-sm">{lang === 'ku' ? 'لقی سلێمانی' : 'Sulaymaniyah Branch'}</p>
-                  <p className="text-neutral-400">{lang === 'ku' ? 'شەقامی تووی مەلیک' : 'Tuwi Malik, Sulaymaniyah'}</p>
+                  <p className="text-xs font-bold text-sky-300">{lang === 'ku' ? 'تەلەگرامی ڕاستەوخۆ (Telegram)' : 'Direct Telegram Contact'}</p>
+                  <p className="dir-ltr text-right font-mono text-sm font-bold text-white">
+                    +964 750 852 9446
+                  </p>
                 </div>
-              </div>
+              </a>
 
               <a 
                 href="https://wa.me/9647508529446"
@@ -88,8 +116,11 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
                 className="flex items-center gap-3 p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-emerald-500/50 transition-all group"
               >
                 <Phone className="w-5 h-5 text-emerald-400 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                <div className="dir-ltr text-right font-mono text-sm font-bold text-white">
-                  +964 (0) 750 852 9446
+                <div>
+                  <p className="text-[11px] text-neutral-400">{lang === 'ku' ? 'واتسئەپ و پەیوەندی' : 'WhatsApp & Mobile'}</p>
+                  <p className="dir-ltr text-right font-mono text-sm font-bold text-white">
+                    +964 (0) 750 852 9446
+                  </p>
                 </div>
               </a>
 
@@ -108,24 +139,39 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
           {/* Form */}
           <div className="lg:col-span-7 bg-[#0c0c0c] border border-[#C5A059]/30 p-6 sm:p-8 rounded-3xl space-y-6">
             {submitted ? (
-              <div className="py-12 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-[#C5A059]/20 text-[#D4AF37] flex items-center justify-center mx-auto border border-[#C5A059]/40">
-                  <CheckCircle2 className="w-8 h-8" />
+              <div className="py-8 text-center space-y-5">
+                <div className="w-16 h-16 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center mx-auto border border-sky-500/40">
+                  <Send className="w-8 h-8" />
                 </div>
                 <h3 className="text-2xl font-bold text-white">
-                  {lang === 'ku' ? 'فایلی STL بەسەرکەوتوویی وەرگیرا!' : '3D Print Order Submitted!'}
+                  {lang === 'ku' ? 'زانیاری داواکارییەکە ئامادەیە!' : 'Order Ready for Telegram!'}
                 </h3>
                 <p className="text-neutral-300 text-xs sm:text-sm max-w-md mx-auto">
                   {lang === 'ku'
-                    ? 'سوپاس! تیمی ئەندازیارانی Kurd3D ڕاستەوخۆ دەست دەکەن بە پشکنینی دیزاینەکە و تێچووی وەڵامدەدەنەوە.'
-                    : 'Our CAD engineering team received your request and will review the geometry for print slicer compatibility.'}
+                    ? 'کلیک لەسەر دوگمەی خوارەوە بکە بۆ ڕەوانەکردنی زانیاری و فایلی STL ڕاستەوخۆ بۆ تەلەگرامی (0750 852 9446).'
+                    : 'Click the button below to send your details and STL file directly to Telegram hotline (+964 750 852 9446).'}
                 </p>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="px-6 py-2.5 rounded-xl bg-neutral-900 text-neutral-200 text-xs font-bold border border-neutral-800"
-                >
-                  {lang === 'ku' ? 'ناردنی فایلی تر' : 'Submit Another File'}
-                </button>
+
+                {telegramUrl && (
+                  <a
+                    href={telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full max-w-md mx-auto py-4 px-6 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm shadow-xl shadow-sky-600/30 flex items-center justify-center gap-2.5 transition-all"
+                  >
+                    <Send className="w-5 h-5" />
+                    <span>{lang === 'ku' ? 'کردنەوەی تەلەگرام و ناردنی داواکاری بۆ (07508529446)' : 'Open Telegram & Send Order (+9647508529446)'}</span>
+                  </a>
+                )}
+
+                <div>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="mt-2 px-6 py-2.5 rounded-xl bg-neutral-900 text-neutral-300 text-xs font-bold border border-neutral-800 hover:bg-neutral-800"
+                  >
+                    {lang === 'ku' ? 'ناردنی داواکارییەکی تر' : 'Submit Another Request'}
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -146,7 +192,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-neutral-300">
-                      {lang === 'ku' ? 'ژمارەی مۆبایل (واتسئەپ) *' : 'WhatsApp Phone *'}
+                      {lang === 'ku' ? 'ژمارەی مۆبایل (تەلەگرام / واتسئەپ) *' : 'Telegram / Mobile Phone *'}
                     </label>
                     <input
                       type="tel"
@@ -162,18 +208,18 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-neutral-300">
-                      {lang === 'ku' ? 'شار' : 'Delivery City'}
+                      {lang === 'ku' ? 'ناونیشان / شار' : 'Delivery Address'}
                     </label>
                     <select
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-neutral-800 text-xs text-white focus:outline-none focus:border-[#C5A059]"
                     >
-                      <option value="Erbil">هەولێر (Erbil)</option>
-                      <option value="Sulaymaniyah">سلێمانی (Sulaymaniyah)</option>
-                      <option value="Duhok">دهۆک (Duhok)</option>
-                      <option value="Kirkuk">کەرکووک (Kirkuk)</option>
-                      <option value="Halabja">هەڵەبجە (Halabja)</option>
+                      <option value="هەولێر - قەیوان میرادۆر">هەولێر - قەیوان میرادۆر (Erbil - Qaiwan Mirador)</option>
+                      <option value="هەولێر - شاری دیکە">هەولێر - شوێنی تر (Erbil Other)</option>
+                      <option value="سلێمانی">سلێمانی (Sulaymaniyah Express)</option>
+                      <option value="دهۆک">دهۆک (Duhok)</option>
+                      <option value="کەرکووک">کەرکووک (Kirkuk)</option>
                     </select>
                   </div>
 
@@ -186,7 +232,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
                       onChange={(e) => setFormData({ ...formData, material: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-neutral-800 text-xs text-white focus:outline-none focus:border-[#C5A059]"
                     >
-                      <option value="PLA">PLA Premium Filament ($0.50 / Gram)</option>
+                      <option value="PLA Premium Filament">PLA Premium Filament ($0.50 / Gram)</option>
+                      <option value="Medical & Dental Resin">Medical & Dental Resin (8K SLA)</option>
+                      <option value="PETG / ABS Industrial">PETG / ABS Industrial</option>
                     </select>
                   </div>
                 </div>
@@ -211,7 +259,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
                     className="block w-full text-xs text-neutral-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#C5A059] file:text-neutral-950 cursor-pointer"
                   />
                   {formData.stlFileName && (
-                    <p className="text-xs text-[#D4AF37] font-bold">
+                    <p className="text-xs text-sky-400 font-bold">
                       {lang === 'ku' ? 'فایلی هەڵبژێردراو:' : 'Selected:'} {formData.stlFileName}
                     </p>
                   )}
@@ -232,10 +280,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang }) => {
 
                 <button
                   type="submit"
-                  className="w-full py-4 px-6 rounded-xl gold-button font-bold text-xs shadow-lg shadow-[#C5A059]/20 flex items-center justify-center gap-2 transition-all"
+                  className="w-full py-4 px-6 rounded-xl bg-sky-600 hover:bg-sky-500 font-bold text-xs text-white shadow-lg shadow-sky-600/20 flex items-center justify-center gap-2.5 transition-all"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{lang === 'ku' ? 'ناردنی فایلی STL بۆ پرینتکردن' : 'Submit 3D Print Order'}</span>
+                  <span>{lang === 'ku' ? 'ناردنی داواکاری بۆ تەلەگرامی (0750 852 9446)' : 'Submit & Send Order to Telegram (+964 750 852 9446)'}</span>
                 </button>
               </form>
             )}

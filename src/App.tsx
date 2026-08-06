@@ -5,8 +5,7 @@ import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
 import { DashboardPreview } from './components/DashboardPreview';
 import { QuoteEstimator } from './components/QuoteEstimator';
-import { PortfolioSection } from './components/PortfolioSection';
-import { PricingSection } from './components/PricingSection';
+import { FeedbackSection } from './components/FeedbackSection';
 import { BookingSection } from './components/BookingSection';
 import { AIAssistantModal } from './components/AIAssistantModal';
 import { AdminPortalModal } from './components/AdminPortalModal';
@@ -23,9 +22,9 @@ export default function App() {
   // Update HTML document direction and language attribute based on selected language
   useEffect(() => {
     const rootEl = document.documentElement;
-    if (lang === 'ku') {
+    if (lang === 'ku' || lang === 'ar') {
       rootEl.setAttribute('dir', 'rtl');
-      rootEl.setAttribute('lang', 'ku');
+      rootEl.setAttribute('lang', lang);
     } else {
       rootEl.setAttribute('dir', 'ltr');
       rootEl.setAttribute('lang', 'en');
@@ -77,16 +76,10 @@ export default function App() {
           onNavigate={handleNavigate}
         />
 
-        {/* 5. Filterable Portfolio Work */}
-        <PortfolioSection lang={lang} />
+        {/* 5. Visitor Feedback & Suggestions */}
+        <FeedbackSection lang={lang} />
 
-        {/* 6. Transparent Pricing Plans */}
-        <PricingSection
-          lang={lang}
-          onNavigate={handleNavigate}
-        />
-
-        {/* 7. Project Inquiry & Booking Form */}
+        {/* 6. Project Inquiry & Booking Form */}
         <BookingSection lang={lang} />
       </main>
 

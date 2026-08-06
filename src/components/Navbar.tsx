@@ -7,7 +7,6 @@ import {
   Menu, 
   X, 
   PhoneCall,
-  Printer, 
   Calculator, 
   Upload,
   Zap,
@@ -39,13 +38,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { user, signInWithGoogle, logout } = useAuth();
 
   const navLinks = [
-    { id: 'hero', ku: 'دەستپێک', en: 'Home' },
-    { id: 'services', ku: 'خزمەتگوزارییەکان', en: 'Services' },
-    { id: 'system-demo', ku: 'مۆدێلی تەلارسازی 3D', en: '3D Arch Models' },
-    { id: 'quote-calculator', ku: 'ئەژمێری STL', en: '3D Price Estimator' },
-    { id: 'portfolio', ku: 'پڕۆژەکان', en: 'Portfolio' },
-    { id: 'pricing', ku: 'پەکەیجەکان', en: 'Pricing' },
-    { id: 'contact', ku: 'داواکردنی STL', en: 'Upload STL' },
+    { id: 'hero', ku: 'دەستپێک', ar: 'الرئيسية', en: 'Home' },
+    { id: 'services', ku: 'خزمەتگوزارییەکان', ar: 'الخدمات', en: 'Services' },
+    { id: 'system-demo', ku: 'مۆدێلی تەلارسازی 3D', ar: 'نماذج معمارية 3D', en: '3D Arch Models' },
+    { id: 'quote-calculator', ku: 'ئەژمێری STL', ar: 'حاسبة أسعار STL', en: '3D Price Estimator' },
+    { id: 'feedback', ku: 'سەرنج و پێشنیار', ar: 'الملاحظات والاقتراحات', en: 'Feedback' },
+    { id: 'contact', ku: 'داواکردنی STL', ar: 'طلب طباعة STL', en: 'Upload STL' },
   ];
 
   const handleLinkClick = (id: string) => {
@@ -59,22 +57,22 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Brand Logo */}
         <div 
           onClick={() => handleLinkClick('hero')} 
-          className="flex items-center gap-3.5 cursor-pointer group"
+          className="flex items-center gap-3 cursor-pointer group shrink-0"
         >
-          <div className="p-1.5 sm:p-2 rounded-2xl bg-neutral-900 border-2 border-[#C5A059]/50 flex items-center justify-center shadow-xl shadow-[#C5A059]/20 group-hover:border-[#C5A059] group-hover:scale-105 transition-all">
-            <BrandLogo size="md" variant="white" showText={false} />
+          <div className="p-2 rounded-2xl bg-neutral-900 border-2 border-[#C5A059]/60 flex items-center justify-center shadow-lg shadow-[#C5A059]/20 group-hover:border-[#C5A059] group-hover:scale-105 transition-all">
+            <BrandLogo size="md" variant="gold" showText={false} />
           </div>
-          <div>
+          <div className="flex flex-col justify-center">
             <div className="flex items-center gap-2">
-              <span className="font-black text-xl sm:text-2xl tracking-tight text-white group-hover:text-[#C5A059] transition-colors">
-                3D Printer Kurdistan
+              <span className="font-black text-xl sm:text-2xl tracking-tight text-white group-hover:text-[#D4AF37] transition-colors leading-none">
+                Kurd3D
               </span>
-              <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-[#C5A059]/20 text-[#D4AF37] border border-[#C5A059]/40">
+              <span className="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-[#C5A059]/20 text-[#D4AF37] border border-[#C5A059]/40 leading-none">
                 3D PRINT
               </span>
             </div>
-            <p className="text-[11px] text-neutral-400 font-medium hidden sm:block">
-              {lang === 'ku' ? 'ARCHITECTURE KURDISTAN · 3D PRINTING STUDIO' : 'ARCHITECTURE KURDISTAN · 3D PRINTING STUDIO'}
+            <p className="text-[10px] sm:text-[11px] text-neutral-300 font-semibold tracking-wider mt-1.5 hidden sm:block">
+              {lang === 'ku' ? 'پرینتی 3D و ماکێتی تەلارسازی' : lang === 'ar' ? 'طباعة ثلاثية الأبعاد ونماذج معمارية' : 'ARCHITECTURE & 3D PRINTING STUDIO'}
             </p>
           </div>
         </div>
@@ -87,22 +85,43 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleLinkClick(link.id)}
               className="px-3 py-2 text-sm font-medium text-neutral-300 hover:text-[#C5A059] hover:bg-neutral-900/80 rounded-lg transition-colors"
             >
-              {lang === 'ku' ? link.ku : link.en}
+              {lang === 'ku' ? link.ku : lang === 'ar' ? link.ar : link.en}
             </button>
           ))}
         </nav>
 
         {/* Action Controls & Language Toggle */}
         <div className="hidden sm:flex items-center gap-3">
-          {/* Language Switcher */}
-          <button
-            onClick={() => setLang(lang === 'ku' ? 'en' : 'ku')}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-neutral-900 text-neutral-200 border border-neutral-800 hover:border-[#C5A059]/40 transition-colors"
-            title="گۆڕینی زمان / Switch Language"
-          >
-            <Globe2 className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>{lang === 'ku' ? 'English' : 'کوردی'}</span>
-          </button>
+          {/* Language Switcher Dropdown / Buttons */}
+          <div className="flex items-center bg-neutral-900/90 border border-neutral-800 p-1 rounded-xl gap-1">
+            <button
+              onClick={() => setLang('ku')}
+              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all ${
+                lang === 'ku' ? 'bg-[#C5A059] text-neutral-950 shadow-sm' : 'text-neutral-400 hover:text-white'
+              }`}
+              title="کوردی"
+            >
+              کوردی
+            </button>
+            <button
+              onClick={() => setLang('en')}
+              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all ${
+                lang === 'en' ? 'bg-[#C5A059] text-neutral-950 shadow-sm' : 'text-neutral-400 hover:text-white'
+              }`}
+              title="English"
+            >
+              EN
+            </button>
+            <button
+              onClick={() => setLang('ar')}
+              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all ${
+                lang === 'ar' ? 'bg-[#C5A059] text-neutral-950 shadow-sm' : 'text-neutral-400 hover:text-white'
+              }`}
+              title="العربية"
+            >
+              عربي
+            </button>
+          </div>
 
           {/* Google Authentication Button */}
           {user ? (
@@ -118,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={() => logout()}
                 className="p-1 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-red-400 transition-colors"
-                title={lang === 'ku' ? 'چوونەدەروە' : 'Sign Out'}
+                title={lang === 'ku' ? 'چوونەدەروە' : lang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}
               >
                 <LogOut className="w-3.5 h-3.5" />
               </button>
@@ -134,7 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
               </svg>
-              <span>{lang === 'ku' ? 'تۆماربوون بە Gmail' : 'Sign in with Gmail'}</span>
+              <span>{lang === 'ku' ? 'تۆماربوون بە Gmail' : lang === 'ar' ? 'دخول عبر Gmail' : 'Sign in with Gmail'}</span>
             </button>
           )}
 
@@ -142,10 +161,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={onOpenPortal}
             className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl bg-neutral-900 text-[#D4AF37] border border-[#C5A059]/40 hover:border-[#C5A059] transition-all shadow-sm"
-            title="پۆڕتاڵی دیڤلۆپەر / Admin Portal"
+            title={lang === 'ku' ? 'پۆڕتاڵی دیڤلۆپەر / Admin Portal' : lang === 'ar' ? 'بوابة المطور والمسؤول' : 'Admin Portal'}
           >
             <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>{lang === 'ku' ? 'پۆڕتاڵ' : 'Portal'}</span>
+            <span>{lang === 'ku' ? 'پۆڕتاڵ' : lang === 'ar' ? 'البوابة' : 'Portal'}</span>
           </button>
 
           {/* Upload STL / Instant Quote Button */}
@@ -154,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl gold-button shadow-lg shadow-[#C5A059]/10"
           >
             <Upload className="w-3.5 h-3.5" />
-            <span>{lang === 'ku' ? 'ناردنی فایلی STL' : 'Upload STL File'}</span>
+            <span>{lang === 'ku' ? 'ناردنی فایلی STL' : lang === 'ar' ? 'إرسال ملف STL' : 'Upload STL File'}</span>
           </button>
         </div>
 
@@ -190,13 +209,41 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
         <div className="sm:hidden border-t border-[#C5A059]/20 bg-[#0a0a0a]/95 px-4 pt-3 pb-6 space-y-2">
+          {/* Mobile Language Switcher */}
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-neutral-900 border border-neutral-800 mb-3">
+            <button
+              onClick={() => setLang('ku')}
+              className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                lang === 'ku' ? 'bg-[#C5A059] text-neutral-950 shadow-sm' : 'text-neutral-400'
+              }`}
+            >
+              کوردی
+            </button>
+            <button
+              onClick={() => setLang('en')}
+              className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                lang === 'en' ? 'bg-[#C5A059] text-neutral-950 shadow-sm' : 'text-neutral-400'
+              }`}
+            >
+              English
+            </button>
+            <button
+              onClick={() => setLang('ar')}
+              className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                lang === 'ar' ? 'bg-[#C5A059] text-neutral-950 shadow-sm' : 'text-neutral-400'
+              }`}
+            >
+              العربية
+            </button>
+          </div>
+
           {navLinks.map((link) => (
             <button
               key={link.id}
               onClick={() => handleLinkClick(link.id)}
               className="w-full text-right px-4 py-2.5 text-sm font-medium text-neutral-200 hover:bg-neutral-900 rounded-lg transition-colors"
             >
-              {lang === 'ku' ? link.ku : link.en}
+              {lang === 'ku' ? link.ku : lang === 'ar' ? link.ar : link.en}
             </button>
           ))}
           <div className="pt-2 border-t border-neutral-800 flex flex-col gap-2">

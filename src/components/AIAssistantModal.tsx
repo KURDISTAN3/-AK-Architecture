@@ -6,8 +6,7 @@ import {
   X, 
   Bot, 
   User, 
-  RefreshCw, 
-  Printer
+  RefreshCw
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 

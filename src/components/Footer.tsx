@@ -1,7 +1,6 @@
 import React from 'react';
 import { Language } from '../types';
-import { TESTIMONIALS } from '../data/mockData';
-import { Printer, Star, ArrowUp, ShieldCheck, Box } from 'lucide-react';
+import { ArrowUp, ShieldCheck, Box } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
@@ -17,42 +16,6 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
   return (
     <footer className="bg-[#050505] border-t border-[#C5A059]/20 text-neutral-400 text-xs">
       
-      {/* Testimonials Banner inside footer top */}
-      <div className="border-b border-neutral-800 py-16 bg-[#0a0a0a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white">
-              {lang === 'ku' ? 'ڕای کڕیارانی پێشوومان' : 'What Our Clients Say'}
-            </h3>
-            <p className="text-neutral-400 text-xs">
-              {lang === 'ku' ? 'ڕەزامەندی هۆگرانی دیزاینی سێ ڕەهەندی و کۆمپانیای پڕۆژەکان گەورەترین سەرکەوتنی ئێمەیە.' : 'Feedback from Kurdistan engineers, architects, and creators.'}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div key={t.id} className="bg-[#0e0e0e] p-6 rounded-2xl space-y-4 border border-[#C5A059]/20">
-                <div className="flex items-center gap-1 text-[#D4AF37]">
-                  {[...Array(t.rating)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                  ))}
-                </div>
-                <p className="text-neutral-300 leading-relaxed italic text-xs">
-                  "{lang === 'ku' ? t.contentKu : t.contentEn}"
-                </p>
-                <div className="flex items-center gap-3 pt-2 border-t border-neutral-800">
-                  <img src={t.avatar} alt={t.nameKu} className="w-9 h-9 rounded-full object-cover border border-[#C5A059]/30" />
-                  <div>
-                    <p className="font-bold text-white text-xs">{lang === 'ku' ? t.nameKu : t.nameEn}</p>
-                    <p className="text-[10px] text-[#D4AF37]">{lang === 'ku' ? t.companyKu : t.companyEn}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Main Footer Links */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
         
@@ -104,11 +67,6 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
               </button>
             </li>
             <li>
-              <button onClick={() => onNavigate('portfolio')} className="hover:text-[#D4AF37] transition-colors">
-                {lang === 'ku' ? 'نموونەی کارەکان' : 'Portfolio'}
-              </button>
-            </li>
-            <li>
               <button onClick={() => onNavigate('system-demo')} className="hover:text-[#D4AF37] transition-colors">
                 {lang === 'ku' ? 'کارگەی پرینتەرەکان' : 'Printer Farm Live'}
               </button>
@@ -129,16 +87,15 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
           </ul>
         </div>
 
-        {/* Col 4: Cities */}
+        {/* Col 4: Location */}
         <div className="space-y-3">
           <p className="font-bold text-white text-xs uppercase tracking-wider">
-            {lang === 'ku' ? 'ناوچەکان' : 'Coverage'}
+            {lang === 'ku' ? 'ناونیشان و شوێن' : 'Location'}
           </p>
           <ul className="space-y-2 text-xs">
-            <li className="text-neutral-400">{lang === 'ku' ? 'هەولێر (کارگەی سەرەکی)' : 'Erbil Central Farm'}</li>
-            <li className="text-neutral-400">{lang === 'ku' ? 'سلێمانی (گەیاندنی خێرا)' : 'Sulaymaniyah Express'}</li>
-            <li className="text-neutral-400">{lang === 'ku' ? 'دهۆک و کەرکووک' : 'Duhok & Kirkuk Logistics'}</li>
-            <li className="text-neutral-400">{lang === 'ku' ? 'گەیاندن بۆ هەموو کوردستان' : 'All Kurdistan Cities'}</li>
+            <li className="text-white font-bold">{lang === 'ku' ? 'هەولێر - قەیوان میرادۆر' : 'Erbil - Qaiwan Mirador'}</li>
+            <li className="text-neutral-400">{lang === 'ku' ? 'کارگە و ستۆدیۆی سەرەکی Kurd3D' : 'Main Kurd3D Farm & Studio'}</li>
+            <li className="text-neutral-400">{lang === 'ku' ? 'گەیاندن بۆ سەرجەم شارەکان' : 'Express Delivery Available'}</li>
           </ul>
         </div>
 

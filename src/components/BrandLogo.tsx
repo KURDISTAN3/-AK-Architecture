@@ -11,22 +11,28 @@ interface BrandLogoProps {
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
   size = 'md',
-  variant = 'white',
+  variant = 'gold',
   showText = true,
   subtitle = 'ARCHITECTURE KURDISTAN',
 }) => {
   const [customLogoUrl, setCustomLogoUrl] = useState<string | null>(null);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     // Load custom logo if present
     const storedLogo = localStorage.getItem('kurd3d_custom_logo');
-    if (storedLogo) {
+    if (storedLogo && storedLogo.trim().length > 0) {
       setCustomLogoUrl(storedLogo);
     }
 
     const handleLogoUpdate = () => {
       const updated = localStorage.getItem('kurd3d_custom_logo');
-      setCustomLogoUrl(updated);
+      if (updated && updated.trim().length > 0) {
+        setCustomLogoUrl(updated);
+        setImageError(false);
+      } else {
+        setCustomLogoUrl(null);
+      }
     };
 
     window.addEventListener('kurd3d_logo_updated', handleLogoUpdate);
@@ -37,25 +43,25 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   // Dimensions based on size
   const dimensions = {
-    sm: 'w-10 h-10',
-    md: 'w-14 h-14 sm:w-16 sm:h-16',
-    lg: 'w-20 h-20 sm:w-24 sm:h-24',
-    xl: 'w-28 h-28 sm:w-32 sm:h-32',
-    hero: 'w-44 h-44 sm:w-60 sm:h-60',
+    sm: 'w-8 h-8 sm:w-10 sm:h-10',
+    md: 'w-11 h-11 sm:w-12 sm:h-12',
+    lg: 'w-16 h-16 sm:w-20 sm:h-20',
+    xl: 'w-24 h-24 sm:w-28 sm:h-28',
+    hero: 'w-36 h-36 sm:w-48 sm:h-48',
   }[size];
 
   const colorClasses = {
-    gold: 'text-white',
+    gold: 'text-[#D4AF37]',
     white: 'text-white',
-    dark: 'text-neutral-950',
+    dark: 'text-neutral-900',
     monochrome: 'text-neutral-200',
   }[variant];
 
-  if (customLogoUrl) {
+  if (customLogoUrl && !imageError) {
     const isPdf = customLogoUrl.startsWith('data:application/pdf') || customLogoUrl.endsWith('.pdf');
 
     return (
-      <div className={`inline-flex flex-col items-center justify-center ${className}`}>
+      <div className={`inline-flex flex-col items-center justify-center shrink-0 ${className}`}>
         {isPdf ? (
           <object
             data={customLogoUrl}
@@ -68,6 +74,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           <img
             src={customLogoUrl}
             alt="Kurd3D Custom Logo"
+            onError={() => setImageError(true)}
             className={`${dimensions} object-contain rounded-md transition-all duration-300`}
           />
         )}
@@ -81,28 +88,36 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   }
 
   return (
-    <div className={`inline-flex flex-col items-center justify-center ${className}`}>
+    <div className={`inline-flex flex-col items-center justify-center shrink-0 ${className}`}>
       <svg
         viewBox="0 0 500 500"
-        className={`${dimensions} ${colorClasses} fill-current transition-colors duration-300`}
+        className={`${dimensions} ${colorClasses} fill-current transition-colors duration-300 drop-shadow-[0_2px_8px_rgba(212,175,55,0.35)]`}
         xmlns="http://www.w3.org/2000/svg"
       >
+        <defs>
+          <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F5E0A3" />
+            <stop offset="50%" stopColor="#D4AF37" />
+            <stop offset="100%" stopColor="#997720" />
+          </linearGradient>
+        </defs>
+
         {/* Outer Square Border with Bottom Cutout */}
-        <g stroke="currentColor" strokeWidth="9" strokeLinecap="square" fill="none">
+        <g stroke={variant === 'gold' ? 'url(#goldGradient)' : 'currentColor'} strokeWidth="12" strokeLinecap="square" fill="none">
           {/* Top Edge */}
-          <line x1="18" y1="18" x2="482" y2="18" />
+          <line x1="20" y1="20" x2="480" y2="20" />
           {/* Left Edge */}
-          <line x1="18" y1="18" x2="18" y2="482" />
+          <line x1="20" y1="20" x2="20" y2="480" />
           {/* Right Edge */}
-          <line x1="482" y1="18" x2="482" y2="482" />
+          <line x1="480" y1="20" x2="480" y2="480" />
           {/* Bottom Left Stub */}
-          <line x1="18" y1="482" x2="48" y2="482" />
+          <line x1="20" y1="480" x2="50" y2="480" />
           {/* Bottom Right Stub */}
-          <line x1="452" y1="482" x2="482" y2="482" />
+          <line x1="450" y1="480" x2="480" y2="480" />
         </g>
 
         {/* Monogram AK Main Vector Paths */}
-        <g fill="currentColor">
+        <g fill={variant === 'gold' ? 'url(#goldGradient)' : 'currentColor'}>
           {/* --- A: THIN LEFT LEG WITH BASE SERIF --- */}
           <path d="M 68 395 C 80 395 90 392 98 376 L 148 272 L 232 272 L 232 278 L 153 278 L 105 382 C 98 397 88 400 70 400 Z" />
           
@@ -126,7 +141,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             x="250"
             y="488"
             textAnchor="middle"
-            fill="currentColor"
+            fill={variant === 'gold' ? 'url(#goldGradient)' : 'currentColor'}
             fontSize="20"
             fontWeight="700"
             letterSpacing="2.8"

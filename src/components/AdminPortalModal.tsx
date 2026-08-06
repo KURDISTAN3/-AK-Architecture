@@ -3,7 +3,6 @@ import {
   X, 
   ShieldCheck, 
   Users, 
-  Printer, 
   Settings, 
   Activity, 
   DollarSign, 
@@ -27,9 +26,11 @@ import {
   Upload,
   Image as ImageIcon,
   FileType,
-  RotateCcw
+  RotateCcw,
+  Star
 } from 'lucide-react';
-import { Language } from '../types';
+import { Printer3D } from './Printer3D';
+import { Language, CustomerFeedback } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { db } from '../lib/firebase';
 import { collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
@@ -76,7 +77,64 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState(false);
-  const [activeTab, setActiveTab] = useState<'overview' | 'users' | 'printers' | 'pricing' | 'security' | 'logo'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'users' | 'printers' | 'pricing' | 'security' | 'logo' | 'feedback'>('overview');
+
+  // Visitor Feedback state
+  const [feedbacks, setFeedbacks] = useState<CustomerFeedback[]>([]);
+  const [feedbackFilter, setFeedbackFilter] = useState<'all' | 'new' | 'reviewed'>('all');
+
+  const loadFeedbacks = () => {
+    try {
+      const raw = localStorage.getItem('kurd3d_visitor_feedbacks');
+      if (raw) {
+        setFeedbacks(JSON.parse(raw));
+      } else {
+        const samples: CustomerFeedback[] = [
+          {
+            id: 'fb-sample-1',
+            name: 'م. ڕێبوار کەمال (ئەندازیاری تەلارسازی)',
+            contact: '07504459821',
+            rating: 5,
+            comment: 'تەلارسازییەکەی تاوەری ئیمپایەر زۆر بە ووردی پرینت کرابوو. زۆر سوپاسی ستافی Kurd3D دەکەم بۆ دڵسۆزییان.',
+            createdAt: new Date(Date.now() - 86400000).toISOString(),
+            status: 'new',
+          },
+          {
+            id: 'fb-sample-2',
+            name: 'د. سۆران عومەر',
+            contact: 'soran.arch@gmail.com',
+            rating: 5,
+            comment: 'تکایە ماددەی PETG و Carbon Fiber PLA ش زیاتر بەردەست بکەن بۆ ماکێتی ئەندازیاری.',
+            createdAt: new Date(Date.now() - 172800000).toISOString(),
+            status: 'reviewed',
+          },
+        ];
+        setFeedbacks(samples);
+        localStorage.setItem('kurd3d_visitor_feedbacks', JSON.stringify(samples));
+      }
+    } catch (err) {
+      console.error('Error loading feedbacks:', err);
+    }
+  };
+
+  useEffect(() => {
+    loadFeedbacks();
+    const handleUpdate = () => loadFeedbacks();
+    window.addEventListener('kurd3d_feedback_updated', handleUpdate);
+    return () => window.removeEventListener('kurd3d_feedback_updated', handleUpdate);
+  }, []);
+
+  const markFeedbackAsReviewed = (id: string) => {
+    const updated = feedbacks.map((f) => (f.id === id ? { ...f, status: 'reviewed' as const } : f));
+    setFeedbacks(updated);
+    localStorage.setItem('kurd3d_visitor_feedbacks', JSON.stringify(updated));
+  };
+
+  const deleteFeedback = (id: string) => {
+    const updated = feedbacks.filter((f) => f.id !== id);
+    setFeedbacks(updated);
+    localStorage.setItem('kurd3d_visitor_feedbacks', JSON.stringify(updated));
+  };
 
   // Firestore records state
   const [userRecords, setUserRecords] = useState<UserRecord[]>([]);
@@ -468,7 +526,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                     : 'text-neutral-300 hover:bg-neutral-800'
                 }`}
               >
-                <Printer className="w-4 h-4" />
+                <Printer3D className="w-4 h-4" />
                 <span>{lang === 'ku' ? 'ئامێرەکانی 3D' : '3D Printers'}</span>
               </button>
 
@@ -494,6 +552,23 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
               >
                 <FileType className="w-4 h-4" />
                 <span>{lang === 'ku' ? 'لۆگۆی وێبسایت (PDF/Image)' : 'Website Logo'}</span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab('feedback')}
+                className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap relative ${
+                  activeTab === 'feedback'
+                    ? 'bg-[#C5A059] text-neutral-950 shadow-md font-black'
+                    : 'text-neutral-300 hover:bg-neutral-800'
+                }`}
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>{lang === 'ku' ? 'سەرنج و پێشنیارەکان' : lang === 'ar' ? 'الملاحظات والاقتراحات' : 'Visitor Feedback'}</span>
+                {feedbacks.filter(f => f.status === 'new').length > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-black ml-1">
+                    {feedbacks.filter(f => f.status === 'new').length}
+                  </span>
+                )}
               </button>
 
               <button
@@ -555,7 +630,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                     <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
                       <div className="flex items-center justify-between text-neutral-400">
                         <span className="text-xs font-medium">{lang === 'ku' ? 'پرینتەری چالاک' : 'Active Printers'}</span>
-                        <Printer className="w-4 h-4 text-[#C5A059]" />
+                        <Printer3D className="w-4 h-4 text-[#C5A059]" />
                       </div>
                       <p className="text-2xl font-black text-white">2 / 3</p>
                       <p className="text-[10px] text-amber-400 font-mono">Bambu X1 & Creality K1</p>
@@ -734,7 +809,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                      <Printer className="w-4 h-4 text-[#C5A059]" />
+                      <Printer3D className="w-4 h-4 text-[#C5A059]" />
                       <span>{lang === 'ku' ? 'تەندروستی و کۆنتڕۆڵی ئامێرەکانی پرینتی 3D' : '3D Printer Fleet Status'}</span>
                     </h3>
                   </div>
@@ -976,6 +1051,146 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           <span>{lang === 'ku' ? 'پاشەکەوتکردن و داگیرساندنی لۆگۆ لەسەر وێبسایت' : 'Save & Activate Logo Site-Wide'}</span>
                         </button>
                       </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* TAB 7: VISITOR FEEDBACK & SUGGESTIONS */}
+              {activeTab === 'feedback' && (
+                <div className="p-5 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-800 pb-3">
+                    <div>
+                      <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                        <MessageSquare className="w-4 h-4 text-[#C5A059]" />
+                        <span>
+                          {lang === 'ku'
+                            ? 'سەرنج، ڕەخنە و پێشنیارەکانی سەردانیکەرانی وێبسایت'
+                            : lang === 'ar'
+                            ? 'ملاحظات واقتراحات زوار الموقع'
+                            : 'Website Visitor Feedback & Suggestions'}
+                        </span>
+                      </h3>
+                      <p className="text-xs text-neutral-400 mt-1">
+                        {lang === 'ku'
+                          ? 'سەرجەم سەرنج و تێبینییانەی سەردانیکەران لە ڕێگەی فۆرمی وێبسایتەکەوە ناردوویانە لێرە کۆکراوەتەوە.'
+                          : lang === 'ar'
+                          ? 'جميع الملاحظات والاقتراحات المرسلة من قبل زوار الموقع.'
+                          : 'All notes and suggestions submitted through the website feedback form.'}
+                      </p>
+                    </div>
+
+                    {/* Filter Buttons */}
+                    <div className="flex items-center gap-1.5 bg-neutral-950 p-1 rounded-xl border border-neutral-800 text-xs font-bold">
+                      <button
+                        onClick={() => setFeedbackFilter('all')}
+                        className={`px-3 py-1 rounded-lg transition-all ${
+                          feedbackFilter === 'all' ? 'bg-[#C5A059] text-black font-black' : 'text-neutral-400 hover:text-white'
+                        }`}
+                      >
+                        {lang === 'ku' ? 'هەموی' : lang === 'ar' ? 'الكل' : 'All'} ({feedbacks.length})
+                      </button>
+                      <button
+                        onClick={() => setFeedbackFilter('new')}
+                        className={`px-3 py-1 rounded-lg transition-all ${
+                          feedbackFilter === 'new' ? 'bg-[#C5A059] text-black font-black' : 'text-neutral-400 hover:text-white'
+                        }`}
+                      >
+                        {lang === 'ku' ? 'نوێ' : lang === 'ar' ? 'الجديد' : 'New'} ({feedbacks.filter(f => f.status === 'new').length})
+                      </button>
+                      <button
+                        onClick={() => setFeedbackFilter('reviewed')}
+                        className={`px-3 py-1 rounded-lg transition-all ${
+                          feedbackFilter === 'reviewed' ? 'bg-[#C5A059] text-black font-black' : 'text-neutral-400 hover:text-white'
+                        }`}
+                      >
+                        {lang === 'ku' ? 'بینراو' : lang === 'ar' ? 'المقروء' : 'Reviewed'} ({feedbacks.filter(f => f.status === 'reviewed').length})
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Feedback List */}
+                  {feedbacks.filter(f => feedbackFilter === 'all' ? true : f.status === feedbackFilter).length === 0 ? (
+                    <div className="p-12 text-center space-y-3 bg-neutral-950 rounded-2xl border border-neutral-800">
+                      <MessageSquare className="w-10 h-10 text-neutral-600 mx-auto" />
+                      <p className="text-xs text-neutral-400 font-bold">
+                        {lang === 'ku'
+                          ? 'هیچ سەرنج و پێشنیارێک لەم بەشەدا نییە.'
+                          : lang === 'ar'
+                          ? 'لا توجد ملاحظات في هذا القسم.'
+                          : 'No feedback found in this section.'}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {feedbacks
+                        .filter(f => feedbackFilter === 'all' ? true : f.status === feedbackFilter)
+                        .map((item) => (
+                          <div
+                            key={item.id}
+                            className={`p-5 rounded-2xl border transition-all space-y-3 ${
+                              item.status === 'new'
+                                ? 'bg-neutral-950 border-[#C5A059]/50 shadow-lg shadow-[#C5A059]/10'
+                                : 'bg-neutral-950/60 border-neutral-800'
+                            }`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-3">
+                              <div className="flex items-center gap-2">
+                                <span className="font-extrabold text-white text-xs sm:text-sm">{item.name}</span>
+                                {item.status === 'new' && (
+                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                                    {lang === 'ku' ? 'نوێ' : lang === 'ar' ? 'جديد' : 'New'}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="flex items-center gap-3">
+                                <div className="flex items-center gap-1 text-[#D4AF37]">
+                                  {[...Array(item.rating)].map((_, i) => (
+                                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                                  ))}
+                                </div>
+
+                                <span className="text-[10px] text-neutral-500 font-mono">
+                                  {new Date(item.createdAt).toLocaleString()}
+                                </span>
+                              </div>
+                            </div>
+
+                            <p className="text-xs text-neutral-200 leading-relaxed bg-neutral-900/80 p-3.5 rounded-xl border border-neutral-800/80">
+                              "{item.comment}"
+                            </p>
+
+                            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                              {item.contact && (
+                                <span className="text-[11px] text-[#D4AF37] font-semibold">
+                                  {lang === 'ku' ? 'پەیوەندی: ' : lang === 'ar' ? 'التواصل: ' : 'Contact: '}
+                                  {item.contact}
+                                </span>
+                              )}
+
+                              <div className="flex items-center gap-2 ml-auto">
+                                {item.status === 'new' && (
+                                  <button
+                                    onClick={() => markFeedbackAsReviewed(item.id)}
+                                    className="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 text-[11px] font-bold border border-emerald-500/30 flex items-center gap-1 transition-all"
+                                  >
+                                    <CheckCircle2 className="w-3.5 h-3.5" />
+                                    <span>{lang === 'ku' ? 'دیاری بکه وەک بینراو' : lang === 'ar' ? 'تحديد كمقروء' : 'Mark Reviewed'}</span>
+                                  </button>
+                                )}
+
+                                <button
+                                  onClick={() => deleteFeedback(item.id)}
+                                  className="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 text-[11px] font-bold border border-red-500/30 flex items-center gap-1 transition-all"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                  <span>{lang === 'ku' ? 'سڕینەوە' : lang === 'ar' ? 'حذف' : 'Delete'}</span>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
                     </div>
                   )}
                 </div>
